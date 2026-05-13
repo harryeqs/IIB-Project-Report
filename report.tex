@@ -1,0 +1,121 @@
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonts ────────────────────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{newpxtext}
+\usepackage{newpxmath}
+\usepackage[numbers, compress]{natbib}
+
+% ── Page geometry ────────────────────────────────────────────────────────────
+\usepackage[
+  top    = 25mm,
+  bottom = 25mm,
+  left   = 25mm,
+  right  = 25mm,
+  headheight = 15pt            % needed to avoid fancyhdr warning
+]{geometry}
+
+% ── Header / footer ──────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}                              % clear all defaults
+\fancyhead[L]{\thepage}                 % page number – top left
+\fancyhead[R]{\projecttitle}            % project title – top right
+\renewcommand{\headrulewidth}{0.4pt}    % thin rule below header
+
+% Plain style for chapter-opening pages (title page uses \thispagestyle{empty})
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{\thepage}
+  \fancyhead[R]{\projecttitle}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+% ── Hyperlinks & references ───────────────────────────────────────────────────
+\usepackage[
+  colorlinks = true,
+  linkcolor  = black,
+  citecolor  = black,
+  urlcolor   = blue
+]{hyperref}
+
+% ── Useful packages ───────────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing                         % 1.5 line spacing
+
+% ── Project metadata – edit these ─────────────────────────────────────────────
+\newcommand{\projecttitle}{Explainable Chart Understanding in Vision-Language Models}
+\newcommand{\authorname}{Qianshuo (Harry) Ye}
+\newcommand{\collegename}{Selwyn College}
+\newcommand{\supervisorname}{Professor Bill Byrne}
+\newcommand{\submissiondate}{June 2026}
+\newcommand{\coursename}{Part IIB Project Final Report}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+% ── Title page ───────────────────────────────────────────────────────────────
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{25mm}
+  {\Large \coursename}
+  \vspace{5mm}
+
+  \rule{\linewidth}{2pt} \\[3pt]
+  {\LARGE \bfseries \projecttitle \par} \vspace{3pt}
+  \rule{\linewidth}{2pt}
+
+  \vfill
+  \includegraphics[width=40mm]{figures/selwyn-logo.png}   % replace or remove as needed
+  \vfill
+
+  {\large
+    \begin{tabular}{rl}
+      \textbf{Author:}     & \authorname     \\[8pt]
+      \textbf{College:}    & \collegename    \\[8pt]
+      \textbf{Supervisor:} & \supervisorname \\[8pt]
+      \textbf{Date:}       & \submissiondate \\
+    \end{tabular}
+  }
+
+  \vspace*{25mm}
+
+\end{titlepage}
+
+\pagenumbering{roman}
+\input{sections/technical_abstract}
+
+% ── Main matter ──────────────────────────────────────────────────────────────
+\newpage
+\pagenumbering{arabic}
+
+\input{sections/introduction}
+
+\input{sections/background}
+
+\input{sections/methodology}
+
+\input{sections/results}
+
+\input{sections/discussion}
+
+\input{sections/conclusion}
+
+% ── References ───────────────────────────────────────────────────────────────
+\newpage
+\bibliographystyle{IEEEtran}     % change style as required (e.g. plain, apalike)
+\bibliography{references}        % references.bib in the same directory
+
+% ── Appendices ───────────────────────────────────────────────────────────────
+\appendix
+
+\input{sections/appendix}
+
+\end{document}
