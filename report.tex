@@ -6,7 +6,6 @@
 \usepackage{amsmath, amssymb}
 \usepackage{newpxtext}
 \usepackage{newpxmath}
-\usepackage[numbers, compress]{natbib}
 
 % ── Page geometry ────────────────────────────────────────────────────────────
 \usepackage[
@@ -22,14 +21,14 @@
 \pagestyle{fancy}
 \fancyhf{}                              % clear all defaults
 \fancyhead[L]{\thepage}                 % page number – top left
-\fancyhead[R]{\projecttitle}            % project title – top right
+\fancyhead[R]{\small \projecttitle}            % project title – top right
 \renewcommand{\headrulewidth}{0.4pt}    % thin rule below header
 
 % Plain style for chapter-opening pages (title page uses \thispagestyle{empty})
 \fancypagestyle{plain}{
   \fancyhf{}
   \fancyhead[L]{\thepage}
-  \fancyhead[R]{\projecttitle}
+  \fancyhead[R]{\small \projecttitle}
   \renewcommand{\headrulewidth}{0.4pt}
 }
 
@@ -43,11 +42,14 @@
 
 % ── Useful packages ───────────────────────────────────────────────────────────
 \usepackage{graphicx}
-\usepackage{amsmath, amssymb}
 \usepackage{booktabs}
 \usepackage{microtype}
 \usepackage{setspace}
-\onehalfspacing                         % 1.5 line spacing
+\usepackage{subcaption}
+\usepackage[numbers, compress]{natbib}
+\usepackage{parskip}
+\usepackage{appendix}
+\onehalfspacing % 1.5 line spacing
 
 % ── Project metadata – edit these ─────────────────────────────────────────────
 \newcommand{\projecttitle}{Explainable Chart Understanding in Vision-Language Models}
@@ -55,7 +57,7 @@
 \newcommand{\collegename}{Selwyn College}
 \newcommand{\supervisorname}{Professor Bill Byrne}
 \newcommand{\submissiondate}{June 2026}
-\newcommand{\coursename}{Part IIB Project Final Report}
+\newcommand{\coursename}{\scshape Part IIB Project Final Report}
 
 % ─────────────────────────────────────────────────────────────────────────────
 \begin{document}
@@ -68,8 +70,8 @@
   {\Large \coursename}
   \vspace{5mm}
 
-  \rule{\linewidth}{2pt} \\[3pt]
-  {\LARGE \bfseries \projecttitle \par} \vspace{3pt}
+  \rule{\linewidth}{2pt} \\[5pt]
+  {\LARGE \bfseries \projecttitle \par} \vspace{5pt}
   \rule{\linewidth}{2pt}
 
   \vfill
@@ -84,6 +86,9 @@
       \textbf{Date:}       & \submissiondate \\
     \end{tabular}
   }
+  \vspace{10mm}
+
+  \centering \large This report is submitted for the degree of \\ \textit{Master of Engineering}
 
   \vspace*{25mm}
 
@@ -92,30 +97,44 @@
 \pagenumbering{roman}
 \input{sections/technical_abstract}
 
-% ── Main matter ──────────────────────────────────────────────────────────────
+% -- Table of Contents, List of Figures, List of Tables ───────────────────────────────
+\newpage
+\tableofcontents
+
+\newpage
+\listoffigures
+\listoftables
+
+% ── Main body ──────────────────────────────────────────────────────────────
 \newpage
 \pagenumbering{arabic}
 
 \input{sections/introduction}
 
-\input{sections/background}
+\input{sections/chart_understanding}
 
-\input{sections/methodology}
+\input{sections/explainability}
+
+\input{sections/experiment_design}
 
 \input{sections/results}
-
-\input{sections/discussion}
 
 \input{sections/conclusion}
 
 % ── References ───────────────────────────────────────────────────────────────
 \newpage
+\addcontentsline{toc}{section}{References}
+\singlespacing
+\small
 \bibliographystyle{IEEEtran}     % change style as required (e.g. plain, apalike)
 \bibliography{references}        % references.bib in the same directory
 
 % ── Appendices ───────────────────────────────────────────────────────────────
-\appendix
-
-\input{sections/appendix}
+\newpage
+\addcontentsline{toc}{section}{Appendix} 
+\section*{Appendix}
+\begin{appendices}
+  \input{sections/appendix}
+\end{appendices}
 
 \end{document}
