@@ -1,3 +1,56 @@
 \section{Introduction}
 \label{sec:introduction}
-\underline{Estimated page count:} 2-3 pages
+Charts are essential tools that transform dense, complex data into visualisations that humans can easily understand. 
+For Vision-Language Models (VLMs) to be applied to real-world tasks like analysing scientific papers and financial 
+reports, it is crucial that they can accurately interpret these visualisations \citep{charxiv}. 
+Interpreting a chart is a complex cognitive tasks that requires multiple steps of reasoning, 
+including identifying relevant visual features, extracting data values by referencing the legend, and performing
+mathematical and logical reasonings, demanding high-level abstraction and reasoning capabilities from VLMs.
+
+While modern VLMs demonstrate good performance on related benchmarks, their internal decision-making process remains 
+opaque, leaving human users unclear how they reach a certain answer. This lack of transparency introduces risks:
+the VLMs may hallucinate or rely heavily on language priors, guessing an answer based primarily on the text prompt while
+completely ignoring the visual evidence \citep{unraveling_vlm_charts}. For instance, a model might correctly answer a 
+question about a chart simply because the answer is aligned with common language patterns in the training data, masking
+a complete failure in visual understanding. This is particularly concerning in high-stakes applications like 
+scientific research and financial analysis, where incorrect interpretations can lead to significant consequences.
+
+Existing works attempt to mitigate such risks through explicit visual grounding. This includes prompting the models to 
+output bounding boxes of relevant visual features as part of their answer \citep{refchartqa}, or forcing the model to 
+validate and attribute an answer to labelled chart elements post-hoc \citep{chartlens}. Nonetheless, these outputs are 
+still generated end-to-end through the black box of the model, not offering genuine insights into the model's internal 
+logic.
+
+Modern VLMs are based on the Transformer \citep{transformer} architecture, utilising cross-modal attention mechanisms 
+to exchange information between visual and textual tokens. While raw attention patterns may provide valuable insights 
+into the model's focus during inference, they are unique for each attention head and attention layer, grealty 
+complicating systematic analysis. Moreover, visual attention sink phenomena \citep{visual_attention_sink} are frequently
+observed in raw attentions, where uninformative visual tokens receive disproportionately high attention weights, further
+obscuring the interpretability of raw attention patterns. 
+
+To address the limitations of raw attention patterns, explainability methods like 
+\citep{transformer_interpretability, relevancy_map} derive relevancy maps from the attention patterns to visualise the 
+importance of each image token to the final output. However, these explainability methods are primarily applied to 
+images of natural scenes, rather than abstract, highly structured infographics like charts, where visual features are 
+not large and contiguous but small and scattered across the image.
+
+On the other hand, visual prompting, which involves modifying the input image to mark relevant visual features, has been
+shown to be effective in improving VLMs' performance \citep{clip_visual_prompting, visual_cot}. This phenomenon is 
+analoguous to human visual attention, where highlighting important regions can guide the viewer's focus and enhance 
+understanding. However, it remains unclear how visual prompting alters the model's internal focus on the input image and
+subsequent reasoning process. 
+
+This project aims to bridge this gap by applying and evaluating post-hoc explainability methods like 
+\citep{relevancy_map} on VLMs' chart understanding. By shifting the interpretability lens from natural objects to 
+abstract chart elements, this project seeks to uncover whether a model's internal visual focus aligns with human logic.
+Specifically, this project will investigate the following research questions:
+
+\begin{itemize}[leftmargin=*, label=]
+    \item \textbf{RQ 1:} To what extent do post-hoc relevancy maps derived from attention patterns align with the 
+    key chart elements required for chart understanding?
+    \item \textbf{RQ 2:} How does visual prompting on chart images, such as highlighting and boxing relevant visual 
+    features, alter the model's attention and relevancy maps on the input image and subsequent reasoning accuracy?
+    \item \textbf{RQ 3:} To what extent can relevancy maps be leveraged to identify model failure modes, such as 
+    perceptual failure and reasoning failure, and subsequently guide visual prompting to improve reasoning accuracy without 
+    further training?
+\end{itemize}

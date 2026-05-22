@@ -21,7 +21,7 @@
 \pagestyle{fancy}
 \fancyhf{}                              % clear all defaults
 \fancyhead[L]{\thepage}                 % page number – top left
-\fancyhead[R]{\small \projecttitle}            % project title – top right
+\fancyhead[R]{\small \projecttitle}     % project title – top right
 \renewcommand{\headrulewidth}{0.4pt}    % thin rule below header
 
 % Plain style for chapter-opening pages (title page uses \thispagestyle{empty})
@@ -46,9 +46,11 @@
 \usepackage{microtype}
 \usepackage{setspace}
 \usepackage{subcaption}
-\usepackage[numbers, compress]{natbib}
+\usepackage[numbers, sort]{natbib}
 \usepackage{parskip}
 \usepackage{appendix}
+\usepackage{enumitem}
+
 \onehalfspacing % 1.5 line spacing
 
 % ── Project metadata – edit these ─────────────────────────────────────────────
@@ -95,6 +97,8 @@
 \end{titlepage}
 
 \pagenumbering{roman}
+\input{sections/acknowledgement}
+\newpage
 \input{sections/technical_abstract}
 
 % -- Table of Contents, List of Figures, List of Tables ───────────────────────────────
@@ -108,17 +112,16 @@
 % ── Main body ──────────────────────────────────────────────────────────────
 \newpage
 \pagenumbering{arabic}
-
 \input{sections/introduction}
-
+\newpage
 \input{sections/chart_understanding}
-
+\newpage
 \input{sections/explainability}
-
+\newpage
 \input{sections/experiment_design}
-
+\newpage
 \input{sections/results}
-
+\newpage
 \input{sections/conclusion}
 
 % ── References ───────────────────────────────────────────────────────────────
@@ -126,7 +129,7 @@
 \addcontentsline{toc}{section}{References}
 \singlespacing
 \small
-\bibliographystyle{IEEEtran}     % change style as required (e.g. plain, apalike)
+\bibliographystyle{apalike}     % change style as required (e.g. plain, apalike)
 \bibliography{references}        % references.bib in the same directory
 
 % ── Appendices ───────────────────────────────────────────────────────────────

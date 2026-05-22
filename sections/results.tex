@@ -1,34 +1,127 @@
 \section{Results and Discussion}
 \label{sec:results}
-\underline{Estimated page count:} 12-15 pages
-
-\subsection{Behaviour of Attention across Language Model Layers}
-\begin{itemize}
-    \item Present the Michealmas result on attention mass on image across layers
-    \item Explain why layer 25 is the most relevant for our analysis
-\end{itemize}
 
 \subsection{Performance across Chart Typologies and Question Complexities}
-\begin{itemize}
-    \item Compare accuracies, attention and relevancy scores on image
-    \item Failure cases: Analyse where the model struggles with different chart typologies and question complexities
-\end{itemize}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+ & \textbf{Question Type} & \textbf{Sample Count ($N$)} & \textbf{Accuracy (\%)} \\
+\midrule
+\textbf{Complexity Breakdown} & Simple-Simple & 86 & 95.35\% \\
+                              & Complex-Complex & 74 & 74.32\% \\
+\midrule
+\textbf{Chart Type Breakdown} & Vertical Bar & 164 & 85.37\% \\
+                              & Horizontal Bar & 176 & 88.64\% \\
+                              & Line & 73 & 89.04\% \\
+                              & Pie & 87 & 93.10\% \\
+\midrule
+\textbf{Overall Performance}  & \textbf{Total} & \textbf{500} & \textbf{88.40\%} \\
+\bottomrule
+\end{tabular}
+\caption{Model performance across chart typologies and question complexities.}
+\label{tab:vqa_accuracy}
+\end{table}
 
-\subsection{Qualitative Analysis: Visualising Attention and Relevancy Maps}
-\begin{itemize}
-    \item Present examples of attention and relevancy maps for different types of questions
-    \item Successful cases: Show how the model attends to relevant parts of the image and text
-    \item Failure cases: Show where the model fails to attend to relevant information or attends to irrelevant parts
-    \item Highlight key patterns and insights from the maps
-\end{itemize}
+Also need to add some qualitative examples of success and failure cases.
 
-\subsection{Quantitative Analysis: Relating Attention, Relevancy and Accuracy}
-\begin{itemize}
-    \item Present quantitative results on the correlation between attention mass on image, relevancy scores and accuracy
-    \item Present results of perturbation tests
-\end{itemize}
+\subsection{Faithfulness of Attention / Relevancy Maps}
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.4\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/positive_perturbation.png}
+    \caption{Positive perturbation results.}
+    \label{fig:positive_perturbation}
+\end{subfigure}
+\begin{subfigure}{0.4\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/negative_perturbation.png}
+    \caption{Negative perturbation results.}
+    \label{fig:negative_perturbation}
+\end{subfigure}
+\caption[Perturbation tests]{Results of perturbation tests on the raw attention and relevancy maps.}
+\label{fig:perturbation_tests}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Method} & \textbf{Positive Perturbation (AUC) $\downarrow$} & \textbf{Negative Perturbation (AUC) $\uparrow$} \\
+\midrule
+Raw Attention   & 0.1582 & 0.7214 \\
+Relevancy Map   & 0.1527 & 0.7291 \\
+\bottomrule
+\end{tabular}
+\caption{Faithfulness Evaluation via Perturbation Analysis (AUC)}
+\label{tab:perturbation_auc}
+\end{table}
+
+\subsection{Attention / Relevancy Map Statistics \& Spatial Alignment}
+\begin{table}[h]
+\centering
+\begin{tabular}{ll c c c c}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Raw Attention}} & \multicolumn{2}{c}{\textbf{Relevancy Map}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+\textbf{Metric} & \textbf{Modality} & \textbf{Correct} & \textbf{Wrong} & \textbf{Correct} & \textbf{Wrong} \\
+\midrule
+\textbf{Sum}     & Image & $0.1210 \pm 0.0349$ & $0.1208 \pm 0.0345$ & $0.7129 \pm 0.3486$ & $0.7695 \pm 0.4402$ \\
+                 & Text  & $0.1591 \pm 0.0341$ & $0.1398 \pm 0.0353$ & $2.2402 \pm 0.5166$ & $2.4062 \pm 0.6377$ \\
+\midrule
+\textbf{Mean}    & Image & $0.0003 \pm 0.0000$ & $0.0003 \pm 0.0000$ & $0.0019 \pm 0.0014$ & $0.0020 \pm 0.0012$ \\
+                 & Text  & $0.0016 \pm 0.0003$ & $0.0013 \pm 0.0003$ & $0.0218 \pm 0.0051$ & $0.0229 \pm 0.0062$ \\
+\midrule
+\textbf{Entropy} & Image & $4.6680 \pm 0.8262$ & $4.3984 \pm 0.9146$ & $7.2773 \pm 0.6367$ & $7.5234 \pm 0.6021$ \\
+                 & Text  & $4.4648 \pm 0.4517$ & $4.6445 \pm 0.3774$ & $5.4922 \pm 0.2096$ & $5.5898 \pm 0.1893$ \\
+\bottomrule
+\end{tabular}
+\caption[Statistics of Raw Attention and Relevancy maps]{Statistics of Raw Attention and Relevancy maps for image and text tokens.}
+\label{tab:general_metrics}
+\end{table}
+
+\begin{table*}[htbp]
+\centering
+\begin{tabular}{ll c c c c}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Raw Attention}} & \multicolumn{2}{c}{\textbf{Relevancy Map}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+\textbf{Metric} & \textbf{BBox Type} & \textbf{Correct} & \textbf{Wrong} & \textbf{Correct} & \textbf{Wrong} \\
+\midrule
+\textbf{Ratio}             & Number     & $0.8613 \pm 0.7397$ & $0.6426 \pm 0.6714$ & $2.3789 \pm 1.5293$ & $2.1699 \pm 1.5527$ \\
+                           & RefChartQA & $2.7617 \pm 6.4609$ & $0.9990 \pm 1.7012$ & $5.0039 \pm 7.7383$ & $2.2402 \pm 2.1016$ \\
+\midrule
+\textbf{P@1\%} & Number     & $0.0824 \pm 0.1100$ & $0.0737 \pm 0.1089$ & $0.2007 \pm 0.1820$ & $0.2356 \pm 0.1958$ \\
+                           & RefChartQA & $0.1146 \pm 0.1796$ & $0.0675 \pm 0.1405$ & $0.1700 \pm 0.1852$ & $0.1098 \pm 0.1501$ \\
+\bottomrule
+\end{tabular}
+\caption[Ratio and Precision at Top-1\%]{Ratio and Precision at Top-1\% (P@1\%) inside bounding boxes for Raw Attention and Relevancy Map.}
+\label{tab:alignment_metrics}
+\end{table*}
 
 \subsection{Effect of Visual Prompting}
-\begin{itemize}
-    \item Compare previous results with and without visual prompting
-\end{itemize}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Type of Prompting} & \textbf{Accuracy (\%)} \\
+\midrule
+Original (Standard) & 88.4 \\
+Original (CoT Prompt) & \textbf{92.8} \\
+\midrule
+Highlight RefChartQA bboxes & 81.0 \\
+Draw RefChartQA bboxes & 86.6 \\
+Block RefChartQA bboxes & 62.6 \\
+\midrule
+Highlight number bboxes & 86.0 \\
+Draw number bboxes & 86.8 \\
+Block number bboxes & 35.0 \\
+\bottomrule
+\end{tabular}
+\caption[Ablation study on prompting schemes]{Ablation study on different types of visual and textual prompting strategies.}
+\label{tab:prompting_accuracy}
+\end{table}
+
+\subsection{Failure Mode Diagnosis}
+Include a table summarising the distribution of failure modes.
