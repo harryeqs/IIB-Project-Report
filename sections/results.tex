@@ -6,7 +6,7 @@
 \centering
 \begin{tabular}{lccc}
 \toprule
- & \textbf{Question Type} & \textbf{Sample Count ($N$)} & \textbf{Accuracy (\%)} \\
+ & \textbf{Question Type} & \textbf{Count} & \textbf{Accuracy (\%)} \\
 \midrule
 \textbf{Complexity Breakdown} & Simple-Simple & 86 & 95.35\% \\
                               & Complex-Complex & 74 & 74.32\% \\
@@ -67,7 +67,7 @@ Relevancy Map   & 0.1527 & 0.7291 \\
 \cmidrule(lr){3-4} \cmidrule(lr){5-6}
 \textbf{Metric} & \textbf{Modality} & \textbf{Correct} & \textbf{Wrong} & \textbf{Correct} & \textbf{Wrong} \\
 \midrule
-\textbf{Sum}     & Image & $0.1210 \pm 0.0349$ & $0.1208 \pm 0.0345$ & $0.7129 \pm 0.3486$ & $0.7695 \pm 0.4402$ \\
+\textbf{Mass}     & Image & $0.1210 \pm 0.0349$ & $0.1208 \pm 0.0345$ & $0.7129 \pm 0.3486$ & $0.7695 \pm 0.4402$ \\
                  & Text  & $0.1591 \pm 0.0341$ & $0.1398 \pm 0.0353$ & $2.2402 \pm 0.5166$ & $2.4062 \pm 0.6377$ \\
 \midrule
 \textbf{Mean}    & Image & $0.0003 \pm 0.0000$ & $0.0003 \pm 0.0000$ & $0.0019 \pm 0.0014$ & $0.0020 \pm 0.0012$ \\
@@ -77,7 +77,7 @@ Relevancy Map   & 0.1527 & 0.7291 \\
                  & Text  & $4.4648 \pm 0.4517$ & $4.6445 \pm 0.3774$ & $5.4922 \pm 0.2096$ & $5.5898 \pm 0.1893$ \\
 \bottomrule
 \end{tabular}
-\caption[Statistics of Raw Attention and Relevancy maps]{Statistics of Raw Attention and Relevancy maps for image and text tokens.}
+\caption[Statistics of raw Attention and relevancy maps]{Statistics of raw attention and relevancy maps for image and text tokens.}
 \label{tab:general_metrics}
 \end{table}
 
@@ -96,7 +96,7 @@ Relevancy Map   & 0.1527 & 0.7291 \\
                            & RefChartQA & $0.1146 \pm 0.1796$ & $0.0675 \pm 0.1405$ & $0.1700 \pm 0.1852$ & $0.1098 \pm 0.1501$ \\
 \bottomrule
 \end{tabular}
-\caption[Ratio and Precision at Top-1\%]{Ratio and Precision at Top-1\% (P@1\%) inside bounding boxes for Raw Attention and Relevancy Map.}
+\caption[Ratio and Precision at Top-1\%]{Ratio and Precision at Top-1\% (P@1\%) inside bounding boxes for raw attention and relevancy map.}
 \label{tab:alignment_metrics}
 \end{table*}
 
@@ -107,8 +107,8 @@ Relevancy Map   & 0.1527 & 0.7291 \\
 \toprule
 \textbf{Type of Prompting} & \textbf{Accuracy (\%)} \\
 \midrule
-Original (Standard) & 88.4 \\
-Original (CoT Prompt) & \textbf{92.8} \\
+None (Original) & 88.4 \\
+None (Upsampled) & 90.8 \\
 \midrule
 Highlight RefChartQA bboxes & 81.0 \\
 Draw RefChartQA bboxes & 86.6 \\
@@ -119,9 +119,49 @@ Draw number bboxes & 86.8 \\
 Block number bboxes & 35.0 \\
 \bottomrule
 \end{tabular}
-\caption[Ablation study on prompting schemes]{Ablation study on different types of visual and textual prompting strategies.}
+\caption{Performance under different visual prompting schemes}
 \label{tab:prompting_accuracy}
 \end{table}
 
 \subsection{Failure Mode Diagnosis}
-Include a table summarising the distribution of failure modes.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Relevancy Statistics}} \\
+\cmidrule(lr){3-5}
+\textbf{Diagnosed Failure Mode} & \textbf{Count} & \textbf{Image Mass} & \textbf{Number Ratio} & \textbf{Image Entropy} \\
+\midrule
+\textbf{Drifted Focus} & & & &\\
+\textbf{Diffused Focus} & & & &\\
+\textbf{Reasoning Failure} & & & &\\
+\textbf{Global Blindness} & & & &\\
+\textbf{Exact Match Error} & & & &\\
+\bottomrule
+\end{tabular}
+\caption[Failure mode relevancy statistics]{Relevancy statistics of diagnosed failure modes.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Corrected by Visual Prompting}} \\
+\cmidrule(lr){3-5}
+\textbf{Diagnosed Failure Mode} & \textbf{Count} & \textbf{Highlight BBox} & \textbf{Draw BBox} & \textbf{Upsampling} \\
+\midrule
+\textbf{Drifted Focus} & & & & \\
+\textbf{Diffused Focus} & & & & \\
+\textbf{Reasoning Failure} & & & & \\
+\textbf{Global Blindness} & & & & \\
+\textbf{Exact Match Error} & & & & \\
+\midrule
+\textbf{Total} & \textbf{} & \textbf{} & \textbf{} & \textbf{} \\
+\bottomrule
+\end{tabular}
+\caption[Failure mode correction by visual prompting]{Correction of diagnosed failure modes under different 
+visual prompting strategies.}
+\label{tab:failure_mode_editing_accuracy}
+\end{table}
