@@ -34,10 +34,10 @@ importance of each image token to the final output. However, these explainabilit
 images of natural scenes, rather than abstract, highly structured infographics like charts, where visual features are 
 not large and contiguous but small and scattered across the image.
 
-On the other hand, visual prompting, which involves modifying the input image to mark relevant visual features, has been
+On the other hand, visual editing, which involves modifying the input image to mark relevant visual features, has been
 shown to be effective in improving VLMs' performance \citep{clip_visual_prompting, visual_cot}. This phenomenon is 
 analoguous to human visual attention, where highlighting important regions can guide the viewer's focus and enhance 
-understanding. However, it remains unclear how visual prompting alters the model's internal focus on the input image and
+understanding. However, it remains unclear how visual editing alters the model's internal focus on the input image and
 subsequent reasoning process. 
 
 This project aims to bridge this gap by applying and evaluating post-hoc explainability methods like 
@@ -48,9 +48,9 @@ Specifically, this project will investigate the following research questions:
 \begin{itemize}[leftmargin=*, label=]
     \item \textbf{RQ 1:} To what extent do post-hoc relevancy maps derived from attention patterns align with the 
     key chart elements required for chart understanding?
-    \item \textbf{RQ 2:} How does visual prompting on chart images, such as highlighting and boxing relevant visual 
-    features, alter the model's attention and relevancy maps on the input image and subsequent reasoning accuracy?
+    \item \textbf{RQ 2:} How does visual editing on chart images, such as highlighting and boxing relevant visual 
+    features, alter the model's (1) attention and relevancy maps and (2) subsequent reasoning accuracy?
     \item \textbf{RQ 3:} To what extent can relevancy maps be leveraged to identify model failure modes, such as 
-    perceptual failure and reasoning failure, and subsequently guide visual prompting to improve reasoning accuracy without 
+    focus failure and reasoning failure, and subsequently guide visual editing to improve reasoning accuracy without 
     further training?
 \end{itemize}

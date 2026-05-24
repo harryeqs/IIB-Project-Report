@@ -61,49 +61,77 @@ $2 \times 2$ visual features into a single visual token \citep{Qwen3-VL}. While 
 modulates the numerical values of downstream attention, it does not alter the order of the tokens in the language model.
 Therefore, standard attention-based methods introduced in Section \ref{sec:explainability} can still be applied.
 
-\subsection{Definition of Key Metrics}
-\label{sec:metrics}
-Apart from visualisation of raw attention and relevancy maps, several quantitative metrics are defined to relate
+\subsection{Inference and Extraction of Attention and Relevancy Scores}
+For each question in the dataset, the input to the model is the chart image followed by a prompt that includes the
+question and the instruction to generate the answer, as shown in the template below.
+
+\color{blue}
+\begin{verbatim}
+<image>
+You are given a chart and a question about the chart.
+Provide a concise answer to the question based on the chart.
+You MUST follow the output format rules:
+1. On the FINAL line of your response, output only:
+   FINAL_ANSWER: <answer>
+2. The <answer> should be a short span (number, word, or short phrase) that 
+could be matched against the ground truth.
+Question: <question>
+\end{verbatim}
+\color{black}
+
+This prompt is designed to encourage the model to generate generate the answer directly rather than generating a long
+Chain-of-Thought (CoT) \citep{cot} style response, which complicates the analysis of attention and relevancy patterns. 
+The model's response is then parsed to extract the generated answer, which is compared with the ground truth answer 
+following the standards of the RefChartQA \citep{refchartqa} (exact match for non-numerical answers and relaxed match for numerical answer
+with a tolerance of 5\%). 
+
+For each generated token in the model's response, the attention and relevancy scores to all
+input tokens are extracted. However, since the response contains formatting tokens (e.g. `FINAL\_ANSWER: ' and the 
+end-of-sentence token `<|im\_end|>'), only the tokens after the `FINAL\_ANSWER: ' tokens (i.e. the \textbf{final answer tokens})
+are considered when computing the statistics defined in the following subsection \ref{sec:statistics}.
+
+\subsection{Definition of Key Statistics}
+\label{sec:statistics}
+Apart from visualisation of raw attention and relevancy maps, several statistics are defined to relate
 the attention or relevancy scores across inputs tokens to model performance, as well as to characterise the failure 
-modes of the model. These metrics are designed to be applicable to both attention and relevancy scores, and are evaluated
-across all generated tokens for a given question.
+modes of the model. These statistics are designed to be applicable to both attention and relevancy scores.
 
 \subsubsection{Attention / Relevancy Statistics across Modalities}
-\textbf{Attention / Relevancy Mass} This metrics is defined as the sum of attention or relevancy scores across either
+\textbf{Attention / Relevancy Mass} This statistic is defined as the sum of attention or relevancy scores across either
 all input image tokens (\textit{attention/relevancy mass on image}) or all input text tokens 
 (\textit{attention/relevancy mass on text}), averaged across all generated tokens for a given question. 
-This metric can compare whether the model is focusing more on the image or the text input when generating an answer.
+This statistic can compare whether the model is focusing more on the image or the text input when generating an answer.
 
-For a sequence of generated tokens of length $T$, the mass on image is defined as:
+For a sequence of final answer tokens of length $T$, the mass on image is defined as:
 \begin{equation}
-    M_{I} = \frac{1}{T} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} |A_{t,i}| \, ,
+    M_\mathcal{I} = \frac{1}{T} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} |A_{t,i}| \, ,
 \end{equation}
 and the mass on text is defined as:
 \begin{equation}
-    M_{T} = \frac{1}{T} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} |A_{t,j}| \, ,
+    M_\mathcal{T} = \frac{1}{T} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} |A_{t,j}| \, ,
 \end{equation}
-where $A_{t,i}$ is the attention or relevancy score from the generated token at time step $t$ to the input token $i$, 
+where $A_{t,i}$ is the attention or relevancy score from the final answer token at time step $t$ to the input token $i$, 
 $\mathcal{I}$ is the set of indices for image tokens, and $\mathcal{T}$ is the set of indices for text tokens.
 
 
-\textbf{Attention / Relevancy Mean} This metric is defined as the mean of attention or relevancy scores across either
+\textbf{Attention / Relevancy Mean} This statistic is defined as the mean of attention or relevancy scores across either
 all input image tokens (\textit{attention/relevancy mean on image}) or all input text tokens 
-(\textit{attention/relevancy mean on text}), averaged across all generated tokens for a given question. Similar to
-the mass metric, this metric can also compare whether the model is focusing more on the image or the text input, but is
+(\textit{attention/relevancy mean on text}), averaged across all final answer tokens for a given question. Similar to
+the mass statistic, this statistic can also compare whether the model is focusing more on the image or the text input, but is
 normalised by the number of tokens in each modality, and is therefore less affected by the difference in the number
 of tokens between the two modalities.
 
-For a sequence of generated tokens of length $T$, the mean on image is defined as:
+For a sequence of final answer tokens of length $T$, the mean on image is defined as:
 \begin{equation}
-    \bar{A}_{I} = \frac{1}{T \cdot |\mathcal{I}|} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} |A_{t,i}| \, ,
+    \bar{A}_\mathcal{I} = \frac{1}{T \cdot |\mathcal{I}|} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} |A_{t,i}| \, ,
 \end{equation}
 and the mean on text is defined as:
 \begin{equation}
-    \bar{A}_{T} = \frac{1}{T \cdot |\mathcal{T}|} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} |A_{t,j}| \, ,
+    \bar{A}_\mathcal{T} = \frac{1}{T \cdot |\mathcal{T}|} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} |A_{t,j}| \, ,
 \end{equation}
 where $|\mathcal{I}|$ and $|\mathcal{T}|$ denote the number of image and text tokens, respectively.
 
-\textbf{Attention / Relevancy Entropy} This metric can characterise the concentration of attention or relevancy scores 
+\textbf{Attention / Relevancy Entropy} This statistic can characterise the concentration of attention or relevancy scores 
 across tokens in each modality, with a lower entropy indicating that the model's focus is more concentrated on a smaller
 number of tokens, while a higher entropy indicates that the model's focus is more dispersed across a larger number of 
 tokens. Normalisation is applied to the attention or relevancy scores across tokens in each modality such that they sum 
@@ -111,15 +139,16 @@ to 1 before calculating the entropy:
 \begin{equation}
     p_{t,i} = \frac{|A_{t,i}|}{\sum_{k \in \mathcal{I}} |A_{t,k}|} \, , \quad p_{t,j} = \frac{|A_{t,j}|}{\sum_{l \in \mathcal{T}} |A_{t,l}|} \, ,
 \end{equation}
-where $p_{t,i}$ and $p_{t,j}$ represent the normalised attention or relevancy scores from the generated token at time step $t$ to the input image token $i$ and text token $j$, respectively.
+where $p_{t,i}$ and $p_{t,j}$ represent the normalised attention or relevancy scores from the final answer token at time 
+step $t$ to the input image token $i$ and text token $j$, respectively.
 
-For a sequence of generated tokens of length $T$, the entropy on image is defined as:
+For a sequence of final answer tokens of length $T$, the entropy on image is defined as:
 \begin{equation}
-    H_{I} = - \frac{1}{T} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} p_{t,i} \log p_{t,i} \, ,
+    H_\mathcal{I} = - \frac{1}{T} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} p_{t,i} \log p_{t,i} \, ,
 \end{equation}
 and the entropy on text is defined as:
 \begin{equation}
-    H_{T} = - \frac{1}{T} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} p_{t,j} \log p_{t,j} \, .
+    H_\mathcal{T} = - \frac{1}{T} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} p_{t,j} \log p_{t,j} \, .
 \end{equation}
 
 \subsubsection{Spatial Alignment with Annotated Relevant Elements} 
@@ -160,39 +189,39 @@ Figure \ref{fig:bounding_box_masks} shows an example of the bounding boxes and t
     \label{fig:bounding_box_masks}
 \end{figure}
 
-The bounding box masks can then be compared with the attention or relevancy scores on image tokens using two metrics:
+The bounding box masks can then be compared with the attention or relevancy scores on image tokens using two statistics:
 
-\textbf{Attention / Relevancy Ratio} This metric is defined as the ratio of the mean attention or relevancy scores on
+\textbf{Attention / Relevancy Ratio} This statistic is defined as the ratio of the mean attention or relevancy scores on
 the tokens labelled as relevant by the bounding box masks to the mean attention or relevancy scores or the tokens 
 labelled as irrelevant. A higher ratio indicates that the model is focusing more on the relevant tokens compared to the
 irrelevant tokens, and therefore has a better spatial alignment with the annotated relevant elements.
 
-For a sequence of generated tokens of length $T$, the ratio for the bounding box mask $\mathcal{B}$ is defined as:
+For a sequence of final answer tokens of length $T$, the ratio for the bounding box mask $\mathcal{B}$ is defined as:
 \begin{equation}
-    R_{\mathcal{B}} = \frac{\frac{1}{T \cdot |\mathcal{B}|} \sum_{t=1}^{T} \sum_{i \in \mathcal{B}} |A_{t,i}|}{\frac{1}{T \cdot |\bar{\mathcal{B}}|} \sum_{t=1}^{T} \sum_{i \in \bar{\mathcal{B}}} |A_{t,i}|} \, ,
+    R_{\mathcal{B}} = \frac{1}{T} \sum_{t=1}^T \frac{\frac{1}{|\mathcal{B}|} \sum_{i \in \mathcal{B}} |A_{t,i}|}{\frac{1}{|\bar{\mathcal{B}}|} \sum_{i \in \bar{\mathcal{B}}} |A_{t,i}|} \, ,
 \end{equation}
 where $\mathcal{B}$ is the set of indices for tokens labelled as relevant by the bounding box mask, $\bar{\mathcal{B}}$ 
 is the set of indices for tokens labelled as irrelevant, and $|\mathcal{B}|$ and $|\bar{\mathcal{B}}|$ denote the number 
 of relevant and irrelevant tokens, respectively.
 
-\textbf{Precision at Top-1\%} This metric is defined as the fraction of the top 1\% of tokens with the highest attention
+\textbf{Precision at Top-1\%} This statistic is defined as the fraction of the top 1\% of tokens with the highest attention
 or relevancy scores that are labelled as relevant by the bounding box masks. A higher precision indicates that the 
 model's most focused tokens are more likely to be relevant according to the bounding box annotations.
 
-For a sequence of generated tokens of length $T$, the precision at top-1\% for the bounding box mask $\mathcal{B}$ is defined as:
+For a sequence of final answer tokens of length $T$, the precision at top-1\% for the bounding box mask $\mathcal{B}$ is defined as:
 \begin{equation}
-    P_{\mathcal{B}} = \frac{|\{i \in \mathcal{B} : A_{t,i} \text{in the top 1\% of } A_{t,:}\}|}{|\{i : A_{t,i} \text{in the top 1\% of } A_{t,:}\}|} \, ,
+    P_{\mathcal{B}} = \frac{1}{T} \sum_{t=1}^{T} \frac{|\{i \in \mathcal{B} : A_{t,i} \text{ in the top 1\% of } A_{t,:}\}|}{|\{i : A_{t,i} \text{ in the top 1\% of } A_{t,:}\}|} \, ,
 \end{equation}
-where $A_{t,:}$ represents the attention or relevancy scores from the generated token at time step $t$ to all input 
+where $A_{t,:}$ represents the attention or relevancy scores from the final answer token at time step $t$ to all input 
 tokens, and $\{i : A_{t,i} \text{ is in the top 1\% of } A_{t,:}\}$ is the set of indices for the top 1\% of tokens with 
 the highest attention or relevancy scores.
 
 \subsection{Selection of Target Attention Layer}
 To determine the most relevant layer of the language model for further analysis, \textit{attention mass on image}
-introduced in Section \ref{sec:metrics} is calculated across all the 36 LLM layers of Qwen-3-VL-4B-Instruct. 
+introduced in Section \ref{sec:statistics} is calculated across all the 36 LLM layers of Qwen-3-VL-4B-Instruct. 
 The assumption is that the layer with the highest attention mass on image indicates stronger cross-modal interaction and 
 is therefore more relevant for analysing where in the image the model focuses its attention on. For each layer, 
-the attention mass on image is averaged across all attention heads in the layer and across all generated tokens for a given question.
+the attention mass on image is averaged across all attention heads in the layer and across all final answer tokens for a given question.
 The results are shown in Figure \ref{fig:attention_mass}, demonstrating that Layer 25 has the highest attention
 mass on image. This result is consistent with the findings of \citep{mllms_know}, which shows the Qwen models attends to
 the region of interest in the image in mid-to-late layers of the language model. It is also observed that the attention 
@@ -210,18 +239,18 @@ of the language model.
 \end{figure}
 
 
-\subsection{Visual Prompting Schemes}
-Two visual prompting schemes are applied to investigate how the model's attention and relevancy patterns change when the 
+\subsection{Visual Editing Schemes}
+Two visual editing schemes are applied to investigate how the model's attention and relevancy patterns change when the 
 visual input is altered:
 \begin{enumerate}
     \item \textbf{Drawing bounding boxes:} Drawing a red bounding box around the relevant chart elements (either 
     the RefChartQA bounding boxes or the number bounding boxes) in the original image.
     \item \textbf{Highlighting bounding boxes:} Highlighting the relevant chart elements by coloring the area within the
     bounding box with a semi-transparent yellow overlay.
+    \item \textbf{Upsampling:} Upsampling the original image by a factor of 2 using nearest neighbour interpolation, 
+    which increases the resolution of the image and therefore the number of visual tokens, but does not alter the visual 
+    content of the image. 
 \end{enumerate}
-
-These two visual prompting schemes are common annotations that a human reader might use to emphasise information in a
-chart.
 
 In order to test the model's reliance on the relevant chart elements, blocking is also applied as a control condition,
 where the area within the bounding box is blacked out. This is expected to significantly reduce the model's performance
@@ -246,8 +275,8 @@ if it relies heavily on these elements.
         \includegraphics[width=\textwidth]{figures/block.png}
         \caption{Blocking.}
     \end{subfigure}
-    \caption[Examples of visual prompting]{Example of the three visual prompting schemes 
+    \caption[Examples of visual editing]{Example of the three visual editing schemes 
     (RefChartQA\_human\_test\_0). The relevant chart element is highlighted with a red bounding box in (a) and a yellow 
     overlay in (b), while it is blacked out in (c).}
-    \label{fig:visual_prompting_schemes}
+    \label{fig:visual_editing_schemes}
 \end{figure}

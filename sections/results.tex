@@ -8,15 +8,18 @@
 \toprule
  & \textbf{Question Type} & \textbf{Count} & \textbf{Accuracy (\%)} \\
 \midrule
-\textbf{Complexity Breakdown} & Simple-Simple & 86 & 95.35\% \\
-                              & Complex-Complex & 74 & 74.32\% \\
+\textbf{Complexity Breakdown} & Simple-Simple & 86 & 95.4 \\
+                              & Simple-Complex & 143 & 84.6 \\
+                              & Complex-Simple & 78 & 97.4 \\
+                              & Complex-Complex & 74 & 74.3 \\
+                              & Unlabelled & 119 & 90.8 \\
 \midrule
-\textbf{Chart Type Breakdown} & Vertical Bar & 164 & 85.37\% \\
-                              & Horizontal Bar & 176 & 88.64\% \\
-                              & Line & 73 & 89.04\% \\
-                              & Pie & 87 & 93.10\% \\
+\textbf{Chart Type Breakdown} & Vertical Bar & 164 & 85.4 \\
+                              & Horizontal Bar & 176 & 88.6 \\
+                              & Line & 73 & 89.0 \\
+                              & Pie & 87 & 93.1 \\
 \midrule
-\textbf{Overall Performance}  & \textbf{Total} & \textbf{500} & \textbf{88.40\%} \\
+\textbf{Overall Performance}  & \textbf{Total} & \textbf{500} & \textbf{88.4} \\
 \bottomrule
 \end{tabular}
 \caption{Model performance across chart typologies and question complexities.}
@@ -54,31 +57,32 @@ Raw Attention   & 0.1582 & 0.7214 \\
 Relevancy Map   & 0.1527 & 0.7291 \\
 \bottomrule
 \end{tabular}
-\caption{Faithfulness Evaluation via Perturbation Analysis (AUC)}
+\caption[Faithfulness evaluation via perturbation analysis]{Faithfulness evaluation via perturbation analysis (area under the curve, AUC). 
+Lower AUC in positive perturbation and higher AUC in negative perturbation indicate better faithfulness.}
 \label{tab:perturbation_auc}
 \end{table}
 
-\subsection{Attention / Relevancy Map Statistics \& Spatial Alignment}
+\subsection{Attention / Relevancy Map Statistics}
 \begin{table}[h]
 \centering
 \begin{tabular}{ll c c c c}
 \toprule
 & & \multicolumn{2}{c}{\textbf{Raw Attention}} & \multicolumn{2}{c}{\textbf{Relevancy Map}} \\
 \cmidrule(lr){3-4} \cmidrule(lr){5-6}
-\textbf{Metric} & \textbf{Modality} & \textbf{Correct} & \textbf{Wrong} & \textbf{Correct} & \textbf{Wrong} \\
+\textbf{Statistic} & \textbf{Modality} & \textbf{Correct} & \textbf{Wrong} & \textbf{Correct} & \textbf{Wrong} \\
 \midrule
-\textbf{Mass}     & Image & $0.1210 \pm 0.0349$ & $0.1208 \pm 0.0345$ & $0.7129 \pm 0.3486$ & $0.7695 \pm 0.4402$ \\
-                 & Text  & $0.1591 \pm 0.0341$ & $0.1398 \pm 0.0353$ & $2.2402 \pm 0.5166$ & $2.4062 \pm 0.6377$ \\
+\textbf{Mass}     & Image & $0.130 \pm 0.039$ & $0.128 \pm 0.038$ & $0.672 \pm 0.482$ & $0.654 \pm 0.567$ \\
+                  & Text  & $0.124 \pm 0.065$ & $0.104 \pm 0.057$ & $1.263 \pm 0.615$ & $1.405 \pm 0.832$ \\
 \midrule
-\textbf{Mean}    & Image & $0.0003 \pm 0.0000$ & $0.0003 \pm 0.0000$ & $0.0019 \pm 0.0014$ & $0.0020 \pm 0.0012$ \\
-                 & Text  & $0.0016 \pm 0.0003$ & $0.0013 \pm 0.0003$ & $0.0218 \pm 0.0051$ & $0.0229 \pm 0.0062$ \\
+\textbf{Mean}     & Image & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.002 \pm 0.001$ & $0.002 \pm 0.001$ \\
+                  & Text  & $0.001 \pm 0.001$ & $0.001 \pm 0.001$ & $0.012 \pm 0.006$ & $0.013 \pm 0.008$ \\
 \midrule
-\textbf{Entropy} & Image & $4.6680 \pm 0.8262$ & $4.3984 \pm 0.9146$ & $7.2773 \pm 0.6367$ & $7.5234 \pm 0.6021$ \\
-                 & Text  & $4.4648 \pm 0.4517$ & $4.6445 \pm 0.3774$ & $5.4922 \pm 0.2096$ & $5.5898 \pm 0.1893$ \\
+\textbf{Entropy} & Image & $4.855 \pm 0.953$ & $4.465 \pm 1.033$ & $7.203 \pm 0.642$ & $7.457 \pm 0.590$ \\
+                  & Text  & $4.453 \pm 0.880$ & $4.699 \pm 0.831$ & $5.371 \pm 0.538$ & $5.531 \pm 0.447$ \\
 \bottomrule
 \end{tabular}
-\caption[Statistics of raw Attention and relevancy maps]{Statistics of raw attention and relevancy maps for image and text tokens.}
-\label{tab:general_metrics}
+\caption[Statistics of raw attention and relevancy maps]{Statistics of raw attention and relevancy maps for image and text tokens (Values represent mean and standard deviation).}
+\label{tab:attention_relevancy_statistics}
 \end{table}
 
 \begin{table*}[htbp]
@@ -87,28 +91,31 @@ Relevancy Map   & 0.1527 & 0.7291 \\
 \toprule
 & & \multicolumn{2}{c}{\textbf{Raw Attention}} & \multicolumn{2}{c}{\textbf{Relevancy Map}} \\
 \cmidrule(lr){3-4} \cmidrule(lr){5-6}
-\textbf{Metric} & \textbf{BBox Type} & \textbf{Correct} & \textbf{Wrong} & \textbf{Correct} & \textbf{Wrong} \\
+\textbf{Statistic} & \textbf{BBox Type} & \textbf{Correct} & \textbf{Wrong} & \textbf{Correct} & \textbf{Wrong} \\
 \midrule
-\textbf{Ratio}             & Number     & $0.8613 \pm 0.7397$ & $0.6426 \pm 0.6714$ & $2.3789 \pm 1.5293$ & $2.1699 \pm 1.5527$ \\
-                           & RefChartQA & $2.7617 \pm 6.4609$ & $0.9990 \pm 1.7012$ & $5.0039 \pm 7.7383$ & $2.2402 \pm 2.1016$ \\
+\textbf{Ratio}             & Number     & $1.027 \pm 0.915$ & $0.666 \pm 0.696$ & $2.898 \pm 2.062$ & $2.570 \pm 1.927$ \\
+                           & RefChartQA & $2.346 \pm 3.883$ & $0.874 \pm 1.351$ & $6.383 \pm 10.641$ & $2.709 \pm 2.912$ \\
 \midrule
-\textbf{P@1\%} & Number     & $0.0824 \pm 0.1100$ & $0.0737 \pm 0.1089$ & $0.2007 \pm 0.1820$ & $0.2356 \pm 0.1958$ \\
-                           & RefChartQA & $0.1146 \pm 0.1796$ & $0.0675 \pm 0.1405$ & $0.1700 \pm 0.1852$ & $0.1098 \pm 0.1501$ \\
+\textbf{P@1\%}             & Number     & $0.131 \pm 0.234$ & $0.086 \pm 0.179$ & $0.289 \pm 0.305$ & $0.306 \pm 0.328$ \\
+                           & RefChartQA & $0.157 \pm 0.271$ & $0.069 \pm 0.167$ & $0.233 \pm 0.308$ & $0.134 \pm 0.262$ \\
 \bottomrule
 \end{tabular}
-\caption[Ratio and Precision at Top-1\%]{Ratio and Precision at Top-1\% (P@1\%) inside bounding boxes for raw attention and relevancy map.}
-\label{tab:alignment_metrics}
+\caption[Ratio and Precision at Top-1\%]{Ratio and Precision at Top-1\% (P@1\%) inside bounding boxes for raw attention and relevancy map (Values represent mean and standard deviation).}
+\label{tab:alignment_statistics}
 \end{table*}
 
-\subsection{Effect of Visual Prompting}
+
+
+\subsection{Effect of Visual Editing}
 \begin{table}[htbp]
 \centering
 \begin{tabular}{lc}
 \toprule
-\textbf{Type of Prompting} & \textbf{Accuracy (\%)} \\
+\textbf{Type of Editing} & \textbf{Accuracy (\%)} \\
 \midrule
-None (Original) & 88.4 \\
-None (Upsampled) & 90.8 \\
+None & 88.4 \\
+\midrule
+Upsample & 91.0 \\
 \midrule
 Highlight RefChartQA bboxes & 81.0 \\
 Draw RefChartQA bboxes & 86.6 \\
@@ -119,49 +126,73 @@ Draw number bboxes & 86.8 \\
 Block number bboxes & 35.0 \\
 \bottomrule
 \end{tabular}
-\caption{Performance under different visual prompting schemes}
-\label{tab:prompting_accuracy}
+\caption[Performance under different visual editing schemes]{Performance under different visual editing schemes.}
+\label{tab:editing_accuracy}
 \end{table}
 
-\subsection{Failure Mode Diagnosis}
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{lcccc}
-\toprule
- & & \multicolumn{3}{c}{\textbf{Relevancy Statistics}} \\
-\cmidrule(lr){3-5}
-\textbf{Diagnosed Failure Mode} & \textbf{Count} & \textbf{Image Mass} & \textbf{Number Ratio} & \textbf{Image Entropy} \\
-\midrule
-\textbf{Drifted Focus} & & & &\\
-\textbf{Diffused Focus} & & & &\\
-\textbf{Reasoning Failure} & & & &\\
-\textbf{Global Blindness} & & & &\\
-\textbf{Exact Match Error} & & & &\\
-\bottomrule
-\end{tabular}
-\caption[Failure mode relevancy statistics]{Relevancy statistics of diagnosed failure modes.}
-\end{table}
 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{lcccc}
+\begin{tabular}{ll cc}
 \toprule
- & & \multicolumn{3}{c}{\textbf{Corrected by Visual Prompting}} \\
-\cmidrule(lr){3-5}
-\textbf{Diagnosed Failure Mode} & \textbf{Count} & \textbf{Highlight BBox} & \textbf{Draw BBox} & \textbf{Upsampling} \\
+\textbf{Editing Scheme} & \textbf{BBox Type} & \textbf{Ratio} & $\mathbf{\Delta}$ \textbf{Ratio}  \\
 \midrule
-\textbf{Drifted Focus} & & & & \\
-\textbf{Diffused Focus} & & & & \\
-\textbf{Reasoning Failure} & & & & \\
-\textbf{Global Blindness} & & & & \\
-\textbf{Exact Match Error} & & & & \\
+\textbf{None} & Number     & $2.859 \pm 2.049$ & — \\
+                               & RefChartQA & $5.961 \pm 10.117$ & — \\
 \midrule
-\textbf{Total} & \textbf{} & \textbf{} & \textbf{} & \textbf{} \\
+\textbf{Highlight Number}      & Number     & $2.895 \pm 2.053$ & $+0.036$ \\
+\midrule
+\textbf{Highlight RefChartQA}  & RefChartQA & $5.684 \pm 9.875$  & $-0.277$ \\
+\midrule
+\textbf{Draw Number}           & Number     & $2.811 \pm 1.945$ & $-0.048$ \\
+\midrule
+\textbf{Draw RefChartQA}       & RefChartQA & $5.590 \pm 9.273$  & $-0.371$ \\
 \bottomrule
 \end{tabular}
-\caption[Failure mode correction by visual prompting]{Correction of diagnosed failure modes under different 
-visual prompting strategies.}
+\caption[Relevancy ratio shift under different visual editing schemes]{Relevancy ratio shift under different visual 
+editing schemes (Values represent mean and standard deviation). $\Delta$ Ratio represents the change in ratio compared to the unedited baseline.}
+\label{tab:editing_relevancy_shift}
+\end{table}
+
+\subsection{Failure Mode Diagnosis and Correction}
+\begin{table*}[t]
+\centering
+\caption[Relevancy statistics of diagnosed failure modes]{Relevancy statistics of diagnosed failure modes (Values represent mean and standard deviation).}
+\label{tab:failure_mode_diagnostics}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Diagnosed Failure Mode} & \textbf{Count} & & \textbf{Image Entropy} & \textbf{Num Ratio} & \textbf{RefChartQA Ratio} \\
+\midrule
+\textbf{Focus Failure} & 24 & & $7.621 \pm 0.441$ & $2.352 \pm 1.243$ & $2.537 \pm 3.160$ \\
+\textbf{Reasoning Failure} & 23 & & $7.320 \pm 0.638$ & $3.275 \pm 2.400$ & $2.979 \pm 2.686$ \\
+\textbf{Global Blindness} & 5  & & $7.645 \pm 0.655$ & $1.279 \pm 0.498$ & $0.880 \pm 0.426$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l c cc cc c}
+\toprule
+ & & \multicolumn{5}{c}{\textbf{Questions Corrected by Visual Editing}} \\
+\cmidrule(lr){3-7}
+ & & \multicolumn{2}{c}{\textbf{Highlight BBox}} & \multicolumn{2}{c}{\textbf{Draw BBox}} & \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+\textbf{Diagnosed Failure Mode} & \textbf{Count} & \textbf{Number} & \textbf{RefChartQA} & \textbf{Number} & \textbf{RefChartQA} & \textbf{Upsampling} \\
+\midrule
+\textbf{Focus Failure}      & 24          & 1 & 3 & 2 & 3 & 10 \\
+\textbf{Reasoning Failure}  & 23          & 4 & 3 & 4 & 5 & 8\\
+\textbf{Global Blindness}   & 5           & 0 & 0 & 0 & 0 & 1 \\
+\midrule
+\textbf{Total}              & \textbf{52} & \textbf{5} & \textbf{6} & \textbf{6} & \textbf{8} & \textbf{19} \\
+\bottomrule
+\end{tabular}
+}
+\caption[Failure mode correction by visual editing]{Correction of diagnosed failure modes under different visual editing 
+schemes. The numbers represent the count of questions that were originally answered incorrectly but corrected after applying the visual editing scheme.}
 \label{tab:failure_mode_editing_accuracy}
 \end{table}
