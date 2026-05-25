@@ -1,10 +1,54 @@
 \section{Conclusion}
 \label{sec:conclusion}
-\underline{Estimated page count:} 2-3 pages
 \subsection{Main Findings}
+This project has systematically investigated the inner workings of Vision-Language Models on chart understanding, 
+providing answers to three key research questions. 
 
-\subsection{Reflections on Risk Identification}
+First, regarding \textbf{RQ 1}, it was found that post-hoc relevancy maps can provide human-interpretable insights into a VLM's 
+internal decision logic. Compared to raw attention patterns, which suffer severely from visual attention sinks on 
+uninformative background tokens, relevancy maps offer better spatial alignment with 
+human-annotated chart elements and numbers, isolating semantically meaningful tokens with higher clarity. 
+
+For \textbf{RQ 2}, it was found thatwhile drawing and highlighting bounding boxes slightly degrade overall accuracy, they
+do not significantly alter the model's relevancy statistics including relevancy ratio on relevant chart elements and
+relevancy entropy. Conversely, upsampling consistently enhances chart question-answering accuracy by increasing the 
+number of tokens without disrupting the visual apperance of the chart.
+
+Finally, under \textbf{RQ 3}, relevancy maps can be effectively used as a post-hoc diagnostic tool 
+to uncover three explicit failure modes: Focus Failure, Reasoning Failure, and Global Blindness. 
+Relevancy statistics validated that Reasoning Failures maintain a highly concentrated and well-aligned visual focus, 
+yet fail at final logical execution, whereas Global Blindness shows dispersed focus across irrelevant tokens. 
+Crucially, it was shown that visual editing is able to correct these failure modes. 
+Drawing bounding boxes around relevant chart elements generally works better than highlighting, as it provides minimal
+structural distruption on the chart image, while upsampling acts as a powerful, universal correction tool that mitigates
+all three failure typologies simultaneously and more effectively.
+
+Regarding the risks identified in the Technical Milestone Report, while the visual attention sink problem is soothed
+by the relevancy map method, it is not fully resolved. For the granularity problem, while upsampling serves as a powerful
+solution, the corresponding relevancy maps was not computed due to computational constraints. Finally, statistics
+including relevancy ratio and precision at top-1\% tokens provide a rough trend on the alignment between the model's
+visual focus and annotated relevant chart elements, yet the noise in these statistics makes if difficult to draw 
+definitive conclusions.
+
 
 \subsection{Ethical Considerations and Social Impact}
+As multimodal language models are increasingly deployed in high-stakes domains, their tendency to hallucinate answers 
+based on linguistic biases poses severe societal risks. Providing human-interpretable explanations of how a VLM reads a 
+chart based on internal mechanisms ensures that users do not blindly trust a correct answer derived from language priors. 
+Furthermore, the development of training-free failure correction via visual editing provides insights on how to 
+guide and patch black-box models effectively without requiring prohibitive computational resources for parameter fine-tuning.
 
 \subsection{Limitations and Future Work}
+This project is limited by its focus on a single VLM architecture and a specific chart question-answering dataset.
+Future work can extend the analysis to a broader range of VLMs and multimodal tasks to validate the generalisability
+of the findings. 
+
+While the relevancy maps provide valuable qualitative insights, the quantitative statistics remain noisy and
+may not fully capture characteristics of the model's internal decision logic. Future work can explore more
+robust and fine-grained statistics to better quantify the model's visual focus and reasoning patterns.
+
+Furthermore, while visual editing shows the potential to correct failure modes, it currently requires
+annotated bounding boxes for relevant chart elements or numerical values, which may not be feasible in real-world applications.
+On the other hand, it is still unclear why visual editing is able to correct some of the failures while triggering
+new ones. Future work can explore more automated and scalable visual editing techniques, as well as a deeper
+investigation into the underlying mechanisms of how visual editing influence the model's internal representations and decision logic.

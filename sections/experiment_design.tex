@@ -6,11 +6,19 @@
 In order to have enough high-quality samples for a comprehensive analysis while also ensuring that the analysis is still 
 manageable, the `human\_test' split of \textit{RefChartQA} \citep{refchartqa} is selected for this project. This dataset 
 split contains 500 human-annotated question-answer pairs across 380 charts, each with bounding boxes on relevant chart 
-elements that can be utilised for our analysis. 
+elements that can be utilised for our analysis. This dataset is a augmented subset of the original \textit{ChartQA}
+\citep{chartqa} dataset, which has been a popular benchmark for evaluating vision-language models' chart understandingc
+capabilities. The selected dataset is augmented with the chart type annotations from \textit{ChartQA} \citep{chartqa}.
+Apart from the chart type annotations, the dataset is also agumented with complexity annotations
+for both the charts and the questions from \textit{ChartQA-Split} \citep{unraveling_vlm_charts} that directly augments the 
+original \textit{ChartQA} dataset. For chart complexity, if the underlying data can be summaried by a table with a single
+column, it is labelled as a simple chart and otherwise as a complex chart. For question complexity, if the 
+question only involve a single step of reasoning (e.g. reading a single value from the chart), it is labelled as a simple
+question and otherwise as a complex question. Not all samples in the \textit{ChartQA} have complexity
+annotations, so some samples in the selected dataset are marked as `unlabelled' in terms of complexity.
 
-The dataset is augmented with the chart type annotations from \textit{ChartQA} \citep{chartqa}, as well as the chart
-and question complexity annotations from \textit{ChartQA-Split} \citep{unraveling_vlm_charts}. A summary of the dataset
-statistics is shown in Table \ref{tab:dataset_statistics}.
+
+A summary of the dataset statistics is shown in Table \ref{tab:dataset_statistics}.
 
 \begin{table}[htbp]
     \centering
@@ -82,7 +90,7 @@ Question: <question>
 This prompt is designed to encourage the model to generate generate the answer directly rather than generating a long
 Chain-of-Thought (CoT) \citep{cot} style response, which complicates the analysis of attention and relevancy patterns. 
 The model's response is then parsed to extract the generated answer, which is compared with the ground truth answer 
-following the standards of the RefChartQA \citep{refchartqa} (exact match for non-numerical answers and relaxed match for numerical answer
+following the standards of the RefChartQA \citep{refchartqa} (exact match for non-numerical answers and relaxed accuracy for numerical answers
 with a tolerance of 5\%). 
 
 For each generated token in the model's response, the attention and relevancy scores to all
@@ -247,9 +255,10 @@ Two visual editing schemes are applied to investigate how the model's attention 
 visual input is altered:
 \begin{enumerate}
     \item \textbf{Drawing bounding boxes:} Drawing a red bounding box around the relevant chart elements (either 
-    the RefChartQA bounding boxes or the number bounding boxes) in the original image.
+    the RefChartQA bounding boxes or the number bounding boxes) in the original image, similar to the set up in ReFocus
+    \cite{refocus}.
     \item \textbf{Highlighting bounding boxes:} Highlighting the relevant chart elements by coloring the area within the
-    bounding box with a semi-transparent yellow overlay.
+    bounding box with a semi-transparent yellow overlay, similar to the set up in ReFocus \citep{refocus}.
     \item \textbf{Upsampling:} Upsampling the original image by a factor of 2 using nearest neighbour interpolation, 
     which increases the resolution of the image and therefore the number of visual tokens, but does not alter the visual 
     content of the image. 
