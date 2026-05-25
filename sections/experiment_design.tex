@@ -88,7 +88,9 @@ with a tolerance of 5\%).
 For each generated token in the model's response, the attention and relevancy scores to all
 input tokens are extracted. However, since the response contains formatting tokens (e.g. `FINAL\_ANSWER: ' and the 
 end-of-sentence token `<|im\_end|>'), only the tokens after the `FINAL\_ANSWER: ' tokens (i.e. the \textbf{final answer tokens})
-are considered when computing the statistics defined in the following subsection \ref{sec:statistics}.
+and before the end-of-sentence token are considered when computing the statistics defined in the following subsection \ref{sec:statistics} to remove the
+influence of the formatting tokens. In some cases the model does not strictly follow the output format and does not
+generate the `FINAL\_ANSWER: ' token, in which case all generated token before the end-of-sentence token are considered as final answer tokens.
 
 \subsection{Definition of Key Statistics}
 \label{sec:statistics}
@@ -104,11 +106,11 @@ This statistic can compare whether the model is focusing more on the image or th
 
 For a sequence of final answer tokens of length $T$, the mass on image is defined as:
 \begin{equation}
-    M_\mathcal{I} = \frac{1}{T} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} |A_{t,i}| \, ,
+    M_\mathcal{I} = \frac{1}{T} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} A_{t,i} \, ,
 \end{equation}
 and the mass on text is defined as:
 \begin{equation}
-    M_\mathcal{T} = \frac{1}{T} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} |A_{t,j}| \, ,
+    M_\mathcal{T} = \frac{1}{T} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} A_{t,j} \, ,
 \end{equation}
 where $A_{t,i}$ is the attention or relevancy score from the final answer token at time step $t$ to the input token $i$, 
 $\mathcal{I}$ is the set of indices for image tokens, and $\mathcal{T}$ is the set of indices for text tokens.
@@ -123,11 +125,11 @@ of tokens between the two modalities.
 
 For a sequence of final answer tokens of length $T$, the mean on image is defined as:
 \begin{equation}
-    \bar{A}_\mathcal{I} = \frac{1}{T \cdot |\mathcal{I}|} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} |A_{t,i}| \, ,
+    \bar{A}_\mathcal{I} = \frac{1}{T \cdot |\mathcal{I}|} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} A_{t,i} \, ,
 \end{equation}
 and the mean on text is defined as:
 \begin{equation}
-    \bar{A}_\mathcal{T} = \frac{1}{T \cdot |\mathcal{T}|} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} |A_{t,j}| \, ,
+    \bar{A}_\mathcal{T} = \frac{1}{T \cdot |\mathcal{T}|} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} A_{t,j} \, ,
 \end{equation}
 where $|\mathcal{I}|$ and $|\mathcal{T}|$ denote the number of image and text tokens, respectively.
 
@@ -137,7 +139,7 @@ number of tokens, while a higher entropy indicates that the model's focus is mor
 tokens. Normalisation is applied to the attention or relevancy scores across tokens in each modality such that they sum 
 to 1 before calculating the entropy:
 \begin{equation}
-    p_{t,i} = \frac{|A_{t,i}|}{\sum_{k \in \mathcal{I}} |A_{t,k}|} \, , \quad p_{t,j} = \frac{|A_{t,j}|}{\sum_{l \in \mathcal{T}} |A_{t,l}|} \, ,
+    p_{t,i} = \frac{A_{t,i}}{\sum_{k \in \mathcal{I}} A_{t,k}} \, , \quad p_{t,j} = \frac{A_{t,j}}{\sum_{l \in \mathcal{T}} A_{t,l}} \, ,
 \end{equation}
 where $p_{t,i}$ and $p_{t,j}$ represent the normalised attention or relevancy scores from the final answer token at time 
 step $t$ to the input image token $i$ and text token $j$, respectively.
@@ -192,13 +194,13 @@ Figure \ref{fig:bounding_box_masks} shows an example of the bounding boxes and t
 The bounding box masks can then be compared with the attention or relevancy scores on image tokens using two statistics:
 
 \textbf{Attention / Relevancy Ratio} This statistic is defined as the ratio of the mean attention or relevancy scores on
-the tokens labelled as relevant by the bounding box masks to the mean attention or relevancy scores or the tokens 
+the tokens labelled as relevant by the bounding box masks to the mean attention or relevancy scores on the tokens 
 labelled as irrelevant. A higher ratio indicates that the model is focusing more on the relevant tokens compared to the
 irrelevant tokens, and therefore has a better spatial alignment with the annotated relevant elements.
 
 For a sequence of final answer tokens of length $T$, the ratio for the bounding box mask $\mathcal{B}$ is defined as:
 \begin{equation}
-    R_{\mathcal{B}} = \frac{1}{T} \sum_{t=1}^T \frac{\frac{1}{|\mathcal{B}|} \sum_{i \in \mathcal{B}} |A_{t,i}|}{\frac{1}{|\bar{\mathcal{B}}|} \sum_{i \in \bar{\mathcal{B}}} |A_{t,i}|} \, ,
+    R_{\mathcal{B}} = \frac{1}{T} \sum_{t=1}^T \frac{\frac{1}{|\mathcal{B}|} \sum_{i \in \mathcal{B}} A_{t,i}}{\frac{1}{|\bar{\mathcal{B}}|} \sum_{i \in \bar{\mathcal{B}}} A_{t,i}} \, ,
 \end{equation}
 where $\mathcal{B}$ is the set of indices for tokens labelled as relevant by the bounding box mask, $\bar{\mathcal{B}}$ 
 is the set of indices for tokens labelled as irrelevant, and $|\mathcal{B}|$ and $|\bar{\mathcal{B}}|$ denote the number 
@@ -240,6 +242,7 @@ of the language model.
 
 
 \subsection{Visual Editing Schemes}
+\label{sec:visual_editing}
 Two visual editing schemes are applied to investigate how the model's attention and relevancy patterns change when the 
 visual input is altered:
 \begin{enumerate}

@@ -1,1 +1,123 @@
 \renewcommand{\thesubsection}{\Alph{subsection}}
+
+\subsection{Visualisation of Raw Attention and Relevancy Maps}
+\label{appendix:visualisation}
+
+\begin{figure}[h!]
+\centering
+\begin{subfigure}{0.8\textwidth}
+    \centering
+    \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_103_layer_25_token_8_raw_att_viz.png}
+    \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_103_layer_25_token_9_raw_att_viz.png}
+    \caption{Raw attention.}
+\end{subfigure}
+\begin{subfigure}{0.8\textwidth}
+    \centering
+    \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_103_token_8_rel_map_viz.png}
+    \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_103_token_9_rel_map_viz.png}
+    \caption{Relevancy map.}
+\end{subfigure}
+\caption[RefChartQA\_human\_test\_103 visualisation]{Visualization of raw attention and relevancy maps for
+final answer tokens of `RefChartQA\_human\_test\_103' (a complex-complex question). The generated
+token being explained is in bold red font (\textcolor{red}{\textbf{6}} and \textcolor{red}{\textbf{5}}).}
+\label{fig:103_vis}
+\end{figure}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}{0.9\textwidth}
+    \centering
+    \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_877_layer_25_token_0_raw_att_viz.png}
+    \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_877_layer_25_token_2_raw_att_viz.png}
+    \caption{Raw attention.}
+\end{subfigure}
+\begin{subfigure}{0.9\textwidth}
+    \centering
+    \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_877_token_0_rel_map_viz.png}
+    \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_877_token_2_rel_map_viz.png}
+    \caption{Relevancy map.}
+\end{subfigure}
+\caption[RefChartQA\_human\_test\_877 visualisation]{Visualization of raw attention and relevancy maps for
+final answer tokens of `RefChartQA\_human\_test\_877' (a complex-complex question). The generated
+token being explained is in bold red font (\textcolor{red}{\textbf{3}} and \textcolor{red}{\textbf{4}}).}
+\label{fig:877_vis}
+\end{figure}
+
+\clearpage
+\subsection{Visualisation of Failure Modes}
+\label{appendix:failure_mode_examples}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/RefChartQA_human_test_209_token_9_rel_map_viz.png}
+\includegraphics[width=0.48\textwidth]{figures/RefChartQA_human_test_209_token_10_rel_map_viz.png}
+\includegraphics[width=0.48\textwidth]{figures/RefChartQA_human_test_209_token_11_rel_map_viz.png}
+\caption[Focus failure example]{Focus failure example: `RefChartQA\_human\_test\_209' (a simple-complex question). The model focuses on `Obesity' instead of `High blood pressure' as specified in the question, which leads to the wrong answer $1001-879=122$.}
+\label{fig:focus_failure}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/RefChartQA_human_test_1029_token_0_rel_map_viz.png}
+\includegraphics[width=0.48\textwidth]{figures/RefChartQA_human_test_1029_token_1_rel_map_viz.png}
+\includegraphics[width=0.48\textwidth]{figures/RefChartQA_human_test_1029_token_2_rel_map_viz.png}
+\caption[Reasoning failure example]{Reasoning failure example: `RefChartQA\_human\_test\_1029' (a complex-complex question). The model correctly focuses on the relevant numbers for 2012-2013, yet fails to perform the correct subtraction to arrive at the answer.}
+\label{fig:reasoning_failure}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/RefChartQA_human_test_770_token_0_rel_map_viz.png}
+\caption[Global blindness example]{Global blindness example: `RefChartQA\_human\_test\_770' (a complex-complex question). The model fails to identify any relevant chart element and instead focuses on some background tokens and fails to count the number of sectors in the pie chart.}
+\label{fig:global_blindness}
+\end{figure}
+
+
+\clearpage
+\subsection{Catalogue of Failure Mode Correction by Visual Editing}
+\label{appendix:failure_mode_correction}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lp{10cm}}
+\toprule
+\textbf{Failure Mode} & \textbf{Question IDs (RefChartQA\_human\_test\_X)} \\
+\midrule
+\textbf{Focus Failure} &  209, 565, 619, 657, 681, 732, 785, 837, 875, 907, 934, 940, 949, 962, 979, 761, 999, 1041, 1170, 1195, 1215, 1217, 1227, 1231 \\
+\midrule
+\textbf{Reasoning Failure} & 1, 5, 115, 239, 333, 353, 477, 499, 513, 563, 695, 698, 735, 821, 887, 893, 1017, 1029, 1035, 1105, 1145, 1163, 1211 \\
+\midrule
+\textbf{Global Blindness} & 0, 222, 558, 770, 804 \\
+\bottomrule
+\end{tabular}
+\caption[Failure Mode Catalogue]{Complete dataset mapping for the 52 diagnosed failure modes.}
+\label{tab:app_failure_catalog}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lll}
+\toprule
+\textbf{Failure Mode} & \textbf{Visual Editing Scheme} & \textbf{Corrected Question IDs (RefChartQA\_human\_test\_X)} \\
+\midrule
+\textbf{Focus Failure} & Upsampling (10) & 209, 565, 732, 785, 875, 934, 962, 761, 1217, 1227 \\
+                       & Draw RefChartQA (3) & 565, 732, 1041 \\
+                       & Highlight RefChartQA (3) & 565, 979, 1041 \\
+                       & Draw Number (2) & 785, 962 \\
+                       & Highlight Number (1) & 785 \\
+\midrule
+\textbf{Reasoning Failure} & Upsampling (8) & 115, 353, 513, 563, 695, 698, 887, 1211 \\
+                           & Draw RefChartQA (5) & 115, 698, 821, 887, 1163 \\
+                           & Highlight RefChartQA (3) & 115, 698, 1163 \\
+                           & Draw Number (4) & 353, 563, 698, 1211 \\
+                           & Highlight Number (4) & 353, 563, 887, 1211 \\
+\midrule
+\textbf{Global Blindness}  & Upsampling (1) & 558 \\
+\bottomrule
+\end{tabular}
+}
+\caption[Failure Mode Correction Catalogue]{Detailed mapping of failure mode corrections across different visual editing schemes.}
+\label{tab:app_correction_matrix}
+\end{table}
+
