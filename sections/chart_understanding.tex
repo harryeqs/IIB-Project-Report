@@ -3,25 +3,25 @@
 
 \subsection{Vision-Language Models}
 The invention of the Transformer architecture \citep{transformer} has revolutionised natural language
-processing while the introduction of the Vision Transformer (ViT) \citep{vit} brings a paradigm shift in computer
+processing, while the introduction of the Vision Transformer (ViT) \citep{vit} brings a paradigm shift in computer
 vision as well. The combination of these architectures has led to the development of powerful vision-language models (VLMs)
 that are capable of understanding information from both visual and textual modalities, including models such as
 CLIP \citep{clip}, BLIP \citep{blip}, Flamingo \citep{flamingo} and LLaVA \citep{llava}. These models typically consist of 
 a vision encoder that encodes visual information into a latent embedding space, and a large language model (LLM)
 backbone that processes the textual information and generates responses based on the combined visual and textual inputs.
-To merge the visual and textual information, these models often projects the visual embeddings into the same latent
+To merge the visual and textual information, these models often project the visual embeddings into the same latent
 space as the language model, in which the LLM can fuse information from both modalities through the attention mechanism.
 While the projection module can be as simple as a multi-layer perceptron (MLP) as in LLaVA \citep{llava}, more complex
-architectures like DeepStack \citep{deepstack} have been proposed to preserve richer visual information and has been
+architectures like DeepStack \citep{deepstack} have been proposed to preserve richer visual information and have been
 employed in models like Qwen3-VL \citep{Qwen3-VL}.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{figures/qwen3vl.png}
     \caption[Qwen3-VL architecture]{The architecture of Qwen3-VL \citep{Qwen3-VL}, involving a vision encoder, a large language model backbone, 
-    and a MLP-based projection module following the DeepStack architecture \citep{deepstack}. Repreinted from \citet{Qwen3-VL}.}
+    and an MLP-based projection module following the DeepStack architecture \citep{deepstack}. Repreinted from \citet{Qwen3-VL}.}
 \end{figure}
-Vision language models are usually trained in self-supervised manner on large-scale datasets that contain a mixture of image-text pairs, followed
+Vision language models are usually trained in a self-supervised manner on large-scale datasets that contain a mixture of image-text pairs, followed
 by supervised instruction tuning on smaller, curated datasets to enhance their performance on downstream task \citep{llava}.
 This process allows the model to learn a wide range of visual and linguistic concepts, enabling it to perform various 
 tasks such as image captioning, visual question answering, and chart understanding. However, such training process can 
@@ -29,7 +29,7 @@ also lead to the model developing biases towards certain patterns in the data, w
 specific tasks like chart question answering.
 
 \subsection{The Attribution Problem in Chart Reasoning}
-Chart question answering is a tasks that requires simultaneous fine-grained perception (parsing labels and scales) and 
+Chart question answering is a task that requires simultaneous fine-grained perception (parsing labels and scales) and 
 multi-step reasoning (performing calculations and comparisons). While vision-language models achieve impressive
 performance across benchmarks, recent studies reveal that metrics often mask their true capabilities \citep{unraveling_vlm_charts}.
 
@@ -38,29 +38,26 @@ parts of the input (visual or textual) it relied on to arrive at that answer due
 This is crucial as \citet{unraveling_vlm_charts} demonstrated that VLMs are often heavily biased by the language priors 
 within their LLM backbones, often guessing the answer based on textual patterns rather than faithfully interpreting 
 the visual information. Such hallucinations can be detrimental to the reliability of VLMs in real-world applications,
-especially in high-stakes domains like healthcare and finance where accurate interpretation of charts is critical.
+especially in high-stakes domains like healthcare and finance, where accurate interpretation of charts is critical.
 
 To enforce accountability, existing approaches often rely on explicit visual grounding. For example, RefChartQA \citep{refchartqa}
 forces the model to simultaneously generate a grounding bounding box for relevant visual elements while answering the question
 through instruction tuning. On the other hand, ChartLens \citep{chartlens} focuses on the post-hoc visual attribution of
-a given answer by employing set-of-mark prompting \citep{set-of-mark} that annotates all visual elements in the chart 
-and asking the model to relate the answer to these elements. However, because these attributions are still generated
+a given answer by employing the set-of-mark prompting \citep{set-of-mark} that annotates all visual elements in the chart and asks the model to relate the answer to these elements. However, because these attributions are still generated
 end-to-end by the model, they can still be subject to the same biases and hallucination problems as the answer itself, 
 not providing genuine explanations of the model's internal reasoning process.
-
-
 
 
 \subsection{Visual Editing for Model Guidance}
 For human perception and reasoning, visual editing is a powerful tool to guide attention and facilitate understanding. For
 example, highlighting certain elements in a chart can draw attention to those elements and help the viewer to focus and 
 interpret the information more effectively. In the context of vision-language models, visual editing (also known as visual
-prompting) are found to improve the model's performance on various tasks without further training. Such approaches include
+prompting) is found to improve the model's performance on various tasks without further training. Such approaches include
 drawing red circles around relevant visual elements \citep{clip_visual_prompting}, segmenting and labeling visual elements 
 with numbers or letters (set-of-mark prompting) \citep{set-of-mark}. In the context of chart understanding, frameworks 
-like ReFocus \citep{refocus} uses visual editing to emphasise a subset of visual elements via drawing bounding boxes,
+like ReFocus \citep{refocus} use visual editing to emphasise a subset of visual elements via drawing bounding boxes,
 highlighting relevant elements, or masking irrelevant ones. Some visual editing techniques use the insights from
-the model's attention patterns to guide the editing process, for instance overlaying a whitening the image based on the 
+the model's attention patterns to guide the editing process, for instance, overlaying a mask on the image based on the 
 attention map \citep{api} or cropping the image based on the attention pattern \citep{mllms_know}.
 However, it remains unclear how visual editing can alter the model's internal focus on the input image and subsequent 
 reasoning process.

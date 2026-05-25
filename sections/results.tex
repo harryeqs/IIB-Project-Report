@@ -29,10 +29,10 @@
 Table \ref{tab:vqa_accuracy} reports the model's performance across different chart typologies and question complexities.
 For the complexity breakdown, the first complexity label refers to the complexity of the chart and the second label
 refers to the complexity of the question. The model performs best on simple questions on both simple and complex charts,
-which only involve basic data extraction and single step reasoning \citep{unraveling_vlm_charts},
-while the performance drops largely for complex questions on complex charts, which requires more sophisticated mathematical
-reasoning. Interestingly, the model performs slightly better on simple questions on complex charts than on simple chart,
-possibly due to noises in dataset annotation and hacked evaluation criteria 
+which only involve basic data extraction and single-step reasoning \citep{unraveling_vlm_charts},
+while the performance drops largely for complex questions on complex charts, which require more sophisticated mathematical
+reasoning. Interestingly, the model performs slightly better on simple questions on complex charts than on simple charts,
+possibly due to noise in dataset annotation and hacked evaluation criteria 
 (e.g. the relaxed match evaluation criteria for year-related questions can lead to some wrong answers being marked as correct).
 
 For the chart type breakdown, the model performs best on pie charts, which generally contain fewer data points,
@@ -41,10 +41,10 @@ while the performance is relatively lower on vertical bar charts, which often co
 \subsection{Faithfulness of Attention / Relevancy Maps}
 
 The perturbation test results are presented in Figure \ref{fig:perturbation_tests} and Table \ref{tab:perturbation_auc}.
-In the positive positive perturbation test (removing the most important tokens first), both raw attention and relevancy
-maps shows a sharp accuracy drop when the top 5\% most important tokens are removed, confirming their faithfulness in
+In the positive perturbation test (removing the most important tokens first), both raw attention and relevancy
+maps show a sharp accuracy drop when the top 5\% most important tokens are removed, confirming their faithfulness in
 identifying crucial tokens for the model's prediction. The area under the curve (AUC) for the perturbation test is
-computed by the trapzoidal rule, where a lower AUC indicates a sharper accuracy drop and thus better faithfulness. The
+computed by the trapezoidal rule, where a lower AUC indicates a sharper accuracy drop and thus better faithfulness. The
 relevancy map only marginally outperforms the raw attention in the positive perturbation test.
 
 Conversely, in the negative perturbation test (removing the least important tokens first), accuracy declines gradually
@@ -105,7 +105,7 @@ faithfulness.}
     \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_4_token_9_rel_map_viz.png}
     \caption{Relevancy map.}
 \end{subfigure}
-\caption[RefChartQA\_human\_test\_4 visualisation]{Visualization of raw attention and relevancy maps for
+\caption[RefChartQA\_human\_test\_4 visualisation]{Visualisation of raw attention and relevancy maps for
 final answer tokens of `RefChartQA\_human\_test\_4' (a simple-complex question). The image visualisation uses the viridis
 colormap, where yellow indicates higher attention/relevancy and purple indicates lower. The text visualisation
 uses the red colormap, where darker red indicates higher attention/relevancy and lighter red indicates lower. The generated
@@ -152,9 +152,9 @@ text tokens (Values represent mean and standard deviation).}
 \end{table}
 
 \textbf{Importance of image vs. text tokens} For raw attention, the mass of image tokens for both correctly and wrongly 
-answered questions are marginally higher than that of text tokens (0.130 vs. 0.124 and 0.128 vs. 0.104). In contrast, 
+answered questions is marginally higher than that of text tokens (0.130 vs. 0.124 and 0.128 vs. 0.104). In contrast, 
 for the relevancy map, the mass of text
-tokens is outweights that of image tokens (1.263 vs. 0.672 and 1.405 vs. 0.654). This suggests that the relevancy
+tokens outweighs that of image tokens (1.263 vs. 0.672 and 1.405 vs. 0.654). This suggests that the relevancy
 map identifies more important text tokens than the raw attention, which is consistent with the observation
 in Figure \ref{fig:4_vis} that the raw attention shows high attention on only irrelevant text tokens while the relevancy 
 map highlights more crucial text tokens. 
@@ -166,7 +166,7 @@ tokens receive high attention or relevancy.
 The relevancy entropy is consistently larger than the attention entropy, suggesting that the relevancy map is slightly
 more dispersed, as shown in the visualisation in Figure \ref{fig:4_vis}. This proves the relevancy map can capture more
 comprehensive explanations by assigning non-negligible relevancy to more tokens, while the raw attention suffers from the
-visual attention sink phenomenon where only a few tokens possess disproportionately high attention scores.
+visual attention sink phenomenon, where only a few tokens possess disproportionately high attention scores.
 
 On the other hand, the attention entropy between image and text is highly similar across correctly and wrongly answered 
 questions, while the relevancy entropy on image tokens is evidently higher than that on text tokens, with a larger
@@ -195,14 +195,14 @@ typically more dispersed than that on text tokens.
 \textbf{Alignment with bounding boxes} The ratio of attention or relevancy scores on tokens labelled as relevant by the
 bounding boxes to those labelled as irrelevant is higher for correctly answered questions than wrongly answered
 questions, which suggests that more focus on relevant tokens is generally associated with better performance. Across the
-two types of bounding boxes, the ratio is higher for RefChartQA bounding boxes than bounding boxes for numbers, which is
+two types of bounding boxes, the ratio is higher for RefChartQA bounding boxes than for bounding boxes on numbers, which is
 expected as the former are more directly related to the questions. However, the large standard deviation in all ratio
 values suggests that the alignment with bounding boxes is not necessarily a strong indicator of the model's performance.
 
 For the precision at top-1\%, the values for wrongly answered questions are generally less than the values for 
-correctly answered question, with the exception of the relevancy map for number bounding boxes. This suggest that the
+correctly answered question, with the exception of the relevancy map for number bounding boxes. This suggests that the
 model's focus on the most important tokens is typically more aligned with the annotated relevant tokens for correctly
-answered questions than wrongly answered question, although the signal is again not very strong given the large
+answered questions than wrongly answered questions, although the signal is again not very strong given the large
 standard deviation.
 
 
@@ -211,12 +211,12 @@ standard deviation.
 The results of different visual editing schemes introduced in Section \ref{sec:visual_editing} are shown in Table 
 \ref{tab:editing_accuracy}. Upsampling the image to a higher resolution and hence more image tokens leads to a
 increase in accuracy, which suggests that the model can benefit from having more image tokens to attend to. In contrast,
-highlighting and drawing bounding boxes eventually leads to decreases in the overall accuracies. This may be because the
+highlighting and drawing bounding boxes eventually leads to decreases in the overall accuracy. This may be because the
 highlighting and drawing introduce visual artifacts that are out of the distribution of the training data and thus
 disrupting the model's understanding of the image. The largest performance drop is observed for highlighting the
 RefChartQA bounding boxes, some of which are very large and highlighting them completely changes the visual appearance
 of the chart (e.g. the colors of the bars in the bar chart). Blocking the bounding boxes leads to large performance drops
-as expected, yet the effect is more prominent for blocking the number than block the RefChartQA bounding boxes, which
+as expected, yet the effect is more prominent for blocking the number than blocking the RefChartQA bounding boxes, which
 suggests that the model may rely more on the numbers rather than large visual elements to answer the questions. This
 links to the observation in Table \ref{tab:alignment_statistics} that the precision at top-1\% for number bounding boxes
 given by the relevancy map is higher than that for RefChartQA bounding boxes.
@@ -245,9 +245,9 @@ Block number bboxes & 35.0 \\
 \end{table}
 
 For a more in-depth analysis of the effect of visual editing, the shift in the relevancy ratio and image entropy across 
-all questions are shown in Table \ref{tab:editing_relevancy_shift}. Due to computing resource constraint, 
-the statistics for upsampling is not included as the number of image tokens inflates by 4 times and it became infeasible 
-to compute the gradients for all tokens within the 80 GB memory of NVIDIA A100 GPU. For the other editing schemes, 
+all questions is presented in Table \ref{tab:editing_relevancy_shift}. Due to computing resource constraints, 
+the statistics for upsampling are not included as the number of image tokens increases by 4 times, and it becomes infeasible 
+to compute the gradients for all tokens within the 80 GB memory of the NVIDIA A100 GPU. For the other editing schemes, 
 the changes in the relevancy ratio and entropy are very small, suggesting that the visual editing does not strongly 
 affect the model's focus in general. Interestingly, the relevancy ratio for the bounding boxes being highlighted or 
 drawn drops except when highlighting number bounding boxes, which are typically smaller and less visually disruptive 
@@ -282,7 +282,7 @@ $\Delta$ Image Entropy represents the change in image entropy compared to the un
 
 \subsection{Failure Mode Diagnosis and Correction}
 For the 58 wrongly answered questions without visual editing, 6 questions are excluded from the failure mode diagnosis
-as the model's answer can be considered correct though not exactly matching the ground truth (e.g. red vs orange,
+as the model's answer can be considered correct, though not exactly matching the ground truth (e.g. red vs orange,
 where the image shows color between red and orange). The remaining 52 questions are diagnosed into three failure modes
 via manual inspection of the visualisation of the relevancy maps and the model's answer (examples can be found in Appendix
 \ref{appendix:failure_mode_examples}).
@@ -293,7 +293,7 @@ via manual inspection of the visualisation of the relevancy maps and the model's
     chart elements, yet the model fails to perform the necessary logical or mathematical reasoning to arrive at the
     correct answer.
     \item \textbf{Global Blindness} (5 questions): Such questions typically require understanding the overall structure
-    of the chart (e.g. finding the average value across all bars or identify the number of groups in the chart).
+    of the chart (e.g. finding the average value across all bars or identifying the number of groups in the chart).
     In these cases, the model's relevancy map shows a sparse focus on a few background tokens rather than specific chart
     elements.
 \end{enumerate}
@@ -317,9 +317,9 @@ via manual inspection of the visualisation of the relevancy maps and the model's
 The relevancy statistics of the three diagnosed failure modes are shown in Table \ref{tab:failure_mode_diagnostics}.
 For reasoning failure, the image entropy is slightly lower than that for the other failure modes, which may be because
 the model's focus is more concentrated on a few relevant tokens, while for the other two failure modes the focus is
-more dispersed. The relevancy ratios for both of types of bounding boxes are also higher for reasoning failure than the
+more dispersed. The relevancy ratios for both types of bounding boxes are also higher for reasoning failure than the
 others, which is consistent with the observation that the model's focus is more aligned with relevant tokens.
-Global blindness have the lowest image entropy and relevancy ratios, which is expected as the model's focus is mostly on
+Global blindness has the lowest image entropy and relevancy ratios, which is expected as the model's focus is mostly on
 background tokens rather than specific chart elements or numbers.
 
 \begin{table}[htbp]
@@ -347,13 +347,13 @@ schemes. The numbers represent the count of questions that were originally answe
 \label{tab:failure_mode_correction}
 \end{table}
 
-The effect of different visual editing scheme on correcting the diagnosed failure modes is shown in Table 
+The effect of different visual editing schemes on correcting the diagnosed failure modes is shown in Table 
 \ref{tab:failure_mode_correction}. Even though highlighting or drawing bounding boxes leads to a decrease in the overall accuracy 
 as shown in Table \ref{tab:editing_accuracy}, they contributed to correcting some wrongly answered questions, especially
-for the reasoning failure mode. For both type of bounding boxes, drawing corrects more questions than highlighting,
+for the reasoning failure mode. For both types of bounding boxes, drawing corrects more questions than highlighting,
 which agrees with the corresponding trend observed in Table \ref{tab:editing_accuracy}. This is possibly because drawing
 the bounding boxes can provide clearer visual cues with minimal changes to the overall visual appearance of the chart in
-comparison to highlighting, which can be visually disruptive especially for large bounding boxes.
+comparison to highlighting, which can be visually disruptive, especially for large bounding boxes.
 The global blindness failure mode is the hardest to correct via visual editing, where only upsampling can correct one question.
 
 \begin{figure}[htbp]
@@ -394,9 +394,9 @@ for readability.}
 
 To visualise the effect of visual editing on correcting the failure modes, two examples corrected by drawing the RefChartQA
 bounding boxes are shown in Figure \ref{fig:1041_correction_vis} and Figure \ref{fig:887_correction_vis}. In the first 
-example (`RefChartQA\_human\_test\_1041'), the model initially focuses on `Non-Tech' label, leading to the wrong answer.
-After drawing the RefChartQA bounding boxes which bounds the `Tech' bar, the model shifts its focus to the `Tech' bar
-and correctly answers the question. In the second example (`RefChartQA\_human\_test\_887') the model have similar focus
+example (`RefChartQA\_human\_test\_1041'), the model initially focuses on the `Non-Tech' label, leading to the wrong answer.
+After drawing the RefChartQA bounding box, which bounds the `Tech' bar, the model shifts its focus to the `Tech' bar
+and correctly answers the question. In the second example (`RefChartQA\_human\_test\_887'), the model has a similar focus
 before and after the visual editing, yet it only gives the correct calculation after bounding boxes are drawn around the
 relevant bars (`Argentina' and `Brazil'). While these two examples are only illustrative cases and may not be
 representative of the overall pattern, they still provide some insights into how visual editing can help the model to

@@ -9,10 +9,10 @@ internal decision logic. Compared to raw attention patterns, which suffer severe
 uninformative background tokens, relevancy maps offer better spatial alignment with 
 human-annotated chart elements and numbers, isolating semantically meaningful tokens with higher clarity. 
 
-For \textbf{RQ 2}, it was found thatwhile drawing and highlighting bounding boxes slightly degrade overall accuracy, they
-do not significantly alter the model's relevancy statistics including relevancy ratio on relevant chart elements and
+For \textbf{RQ 2}, it was found that while drawing and highlighting bounding boxes slightly degrade overall accuracy, they
+do not significantly alter the model's relevancy statistics, including relevancy ratio on relevant chart elements and
 relevancy entropy. Conversely, upsampling consistently enhances chart question-answering accuracy by increasing the 
-number of tokens without disrupting the visual apperance of the chart.
+number of tokens without disrupting the visual appearance of the chart.
 
 Finally, under \textbf{RQ 3}, relevancy maps can be effectively used as a post-hoc diagnostic tool 
 to uncover three explicit failure modes: Focus Failure, Reasoning Failure, and Global Blindness. 
@@ -20,14 +20,14 @@ Relevancy statistics validated that Reasoning Failures maintain a highly concent
 yet fail at final logical execution, whereas Global Blindness shows dispersed focus across irrelevant tokens. 
 Crucially, it was shown that visual editing is able to correct these failure modes. 
 Drawing bounding boxes around relevant chart elements generally works better than highlighting, as it provides minimal
-structural distruption on the chart image, while upsampling acts as a powerful, universal correction tool that mitigates
+structural disruption on the chart image, while upsampling acts as a powerful, universal correction tool that mitigates
 all three failure typologies simultaneously and more effectively.
 
 Regarding the risks identified in the Technical Milestone Report, while the visual attention sink problem is soothed
 by the relevancy map method, it is not fully resolved. For the granularity problem, while upsampling serves as a powerful
-solution, the corresponding relevancy maps was not computed due to computational constraints. Finally, statistics
+solution, the corresponding relevancy maps were not computed due to computational constraints. Finally, statistics
 including relevancy ratio and precision at top-1\% tokens provide a rough trend on the alignment between the model's
-visual focus and annotated relevant chart elements, yet the noise in these statistics makes if difficult to draw 
+visual focus and annotated relevant chart elements, yet the large noise in these statistics makes it difficult to draw 
 definitive conclusions.
 
 
@@ -49,6 +49,6 @@ robust and fine-grained statistics to better quantify the model's visual focus a
 
 Furthermore, while visual editing shows the potential to correct failure modes, it currently requires
 annotated bounding boxes for relevant chart elements or numerical values, which may not be feasible in real-world applications.
-On the other hand, it is still unclear why visual editing is able to correct some of the failures while triggering
+On the other hand, it is still unclear why visual editing can correct some of the failures while triggering
 new ones. Future work can explore more automated and scalable visual editing techniques, as well as a deeper
-investigation into the underlying mechanisms of how visual editing influence the model's internal representations and decision logic.
+investigation into the underlying mechanisms of how visual editing influences the model's internal representations and decision logic.

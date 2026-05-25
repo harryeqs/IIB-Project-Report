@@ -6,14 +6,14 @@
 In order to have enough high-quality samples for a comprehensive analysis while also ensuring that the analysis is still 
 manageable, the `human\_test' split of \textit{RefChartQA} \citep{refchartqa} is selected for this project. This dataset 
 split contains 500 human-annotated question-answer pairs across 380 charts, each with bounding boxes on relevant chart 
-elements that can be utilised for our analysis. This dataset is a augmented subset of the original \textit{ChartQA}
-\citep{chartqa} dataset, which has been a popular benchmark for evaluating vision-language models' chart understandingc
+elements that can be utilised for our analysis. This dataset is an augmented subset of the original \textit{ChartQA}
+\citep{chartqa} dataset, which has been a popular benchmark for evaluating vision-language models' chart understanding
 capabilities. The selected dataset is augmented with the chart type annotations from \textit{ChartQA} \citep{chartqa}.
-Apart from the chart type annotations, the dataset is also agumented with complexity annotations
+Apart from the chart type annotations, the dataset is also augmented with complexity annotations
 for both the charts and the questions from \textit{ChartQA-Split} \citep{unraveling_vlm_charts} that directly augments the 
-original \textit{ChartQA} dataset. For chart complexity, if the underlying data can be summaried by a table with a single
+original \textit{ChartQA} dataset. For chart complexity, if the underlying data can be summarised by a table with a single
 column, it is labelled as a simple chart and otherwise as a complex chart. For question complexity, if the 
-question only involve a single step of reasoning (e.g. reading a single value from the chart), it is labelled as a simple
+question only involves a single step of reasoning (e.g. reading a single value from the chart), it is labelled as a simple
 question and otherwise as a complex question. Not all samples in the \textit{ChartQA} have complexity
 annotations, so some samples in the selected dataset are marked as `unlabelled' in terms of complexity.
 
@@ -87,7 +87,7 @@ Question: <question>
 \end{verbatim}
 \color{black}
 
-This prompt is designed to encourage the model to generate generate the answer directly rather than generating a long
+This prompt is designed to encourage the model to generate the answer directly rather than generating a long
 Chain-of-Thought (CoT) \citep{cot} style response, which complicates the analysis of attention and relevancy patterns. 
 The model's response is then parsed to extract the generated answer, which is compared with the ground truth answer 
 following the standards of the RefChartQA \citep{refchartqa} (exact match for non-numerical answers and relaxed accuracy for numerical answers
@@ -97,13 +97,13 @@ For each generated token in the model's response, the attention and relevancy sc
 input tokens are extracted. However, since the response contains formatting tokens (e.g. `FINAL\_ANSWER: ' and the 
 end-of-sentence token `<|im\_end|>'), only the tokens after the `FINAL\_ANSWER: ' tokens (i.e. the \textbf{final answer tokens})
 and before the end-of-sentence token are considered when computing the statistics defined in the following subsection \ref{sec:statistics} to remove the
-influence of the formatting tokens. In some cases the model does not strictly follow the output format and does not
-generate the `FINAL\_ANSWER: ' token, in which case all generated token before the end-of-sentence token are considered as final answer tokens.
+influence of the formatting tokens. In some cases, the model does not strictly follow the output format and does not
+generate the `FINAL\_ANSWER: ' token, in which case all generated tokens before the end-of-sentence token are considered as final answer tokens.
 
 \subsection{Definition of Key Statistics}
 \label{sec:statistics}
 Apart from visualisation of raw attention and relevancy maps, several statistics are defined to relate
-the attention or relevancy scores across inputs tokens to model performance, as well as to characterise the failure 
+the attention or relevancy scores across input tokens to model performance, as well as to characterise the failure 
 modes of the model. These statistics are designed to be applicable to both attention and relevancy scores.
 
 \subsubsection{Attention / Relevancy Statistics across Modalities}
@@ -126,8 +126,7 @@ $\mathcal{I}$ is the set of indices for image tokens, and $\mathcal{T}$ is the s
 
 \textbf{Attention / Relevancy Mean} This statistic is defined as the mean of attention or relevancy scores across either
 all input image tokens (\textit{attention/relevancy mean on image}) or all input text tokens 
-(\textit{attention/relevancy mean on text}), averaged across all final answer tokens for a given question. Similar to
-the mass statistic, this statistic can also compare whether the model is focusing more on the image or the text input, but is
+(\textit{attention/relevancy mean on text}), averaged across all final answer tokens for a given question. Similar to the mass statistic, this statistic can also compare whether the model is focusing more on the image or the text input, but is
 normalised by the number of tokens in each modality, and is therefore less affected by the difference in the number
 of tokens between the two modalities.
 
@@ -144,7 +143,7 @@ where $|\mathcal{I}|$ and $|\mathcal{T}|$ denote the number of image and text to
 \textbf{Attention / Relevancy Entropy} This statistic can characterise the concentration of attention or relevancy scores 
 across tokens in each modality, with a lower entropy indicating that the model's focus is more concentrated on a smaller
 number of tokens, while a higher entropy indicates that the model's focus is more dispersed across a larger number of 
-tokens. Normalisation is applied to the attention or relevancy scores across tokens in each modality such that they sum 
+tokens. Normalisation is applied to the attention or relevancy scores across tokens in each modality, such that they sum 
 to 1 before calculating the entropy:
 \begin{equation}
     p_{t,i} = \frac{A_{t,i}}{\sum_{k \in \mathcal{I}} A_{t,k}} \, , \quad p_{t,j} = \frac{A_{t,j}}{\sum_{l \in \mathcal{T}} A_{t,l}} \, ,
@@ -176,8 +175,7 @@ However, such bounding boxes are at pixel level, while the attention or relevanc
 representing $32 \times 32$ pixels (since each visual token in the LLM layers corresponds to $2 \times 2$ of the 
 $16 \times 16$ patch in the original image, as discussed in Section \ref{sec:dataset_model_selection}).
 To align the granularity between the two, the bounding boxes are converted into binary masks at the same resolution as 
-the visual tokens, where a token is labelled as relevant if its intersection length with the bounding box along with
-both the horizontal and vertical axes exceeds 25\% of the token's dimension (i.e. 8 pixels). 
+the visual tokens, where a token is labelled as relevant if its intersection length with the bounding box along both the horizontal and vertical axes exceeds 25\% of the token's dimension (i.e. 8 pixels). 
 Figure \ref{fig:bounding_box_masks} shows an example of the bounding boxes and the corresponding binary masks.
 
 \begin{figure}[htbp]
@@ -194,8 +192,7 @@ Figure \ref{fig:bounding_box_masks} shows an example of the bounding boxes and t
         \caption{RefChartQA bounding boxes.}
     \end{subfigure}
     \caption[Examples of bounding box annotations]{Example of bounding boxes and the corresponding binary masks
-    (RefChartQA\_human\_test\_0). The bounding boxes are shown in red, while the tokens labelled as relevant in the 
-    binary mask are shown in as white.}
+    (RefChartQA\_human\_test\_0). The bounding boxes are shown in red, while the tokens labelled as relevant in the binary mask are shown in white.}
     \label{fig:bounding_box_masks}
 \end{figure}
 
@@ -230,10 +227,10 @@ the highest attention or relevancy scores.
 To determine the most relevant layer of the language model for further analysis, \textit{attention mass on image}
 introduced in Section \ref{sec:statistics} is calculated across all the 36 LLM layers of Qwen-3-VL-4B-Instruct. 
 The assumption is that the layer with the highest attention mass on image indicates stronger cross-modal interaction and 
-is therefore more relevant for analysing where in the image the model focuses its attention on. For each layer, 
+is therefore more relevant for analysing where in the image the model focuses its attention. For each layer, 
 the attention mass on image is averaged across all attention heads in the layer and across all final answer tokens for a given question.
 The results are shown in Figure \ref{fig:attention_mass}, demonstrating that Layer 25 has the highest attention
-mass on image. This result is consistent with the findings of \citep{mllms_know}, which shows the Qwen models attends to
+mass on image. This result is consistent with the findings of \citep{mllms_know}, which shows the Qwen models attend to
 the region of interest in the image in mid-to-late layers of the language model. It is also observed that the attention 
 mass on image for correctly answered questions is consistently higher than for incorrectly answered questions,
 again agreeing with the observations in \citep{mllms_know}.
@@ -255,10 +252,10 @@ Two visual editing schemes are applied to investigate how the model's attention 
 visual input is altered:
 \begin{enumerate}
     \item \textbf{Drawing bounding boxes:} Drawing a red bounding box around the relevant chart elements (either 
-    the RefChartQA bounding boxes or the number bounding boxes) in the original image, similar to the set up in ReFocus
+    the RefChartQA bounding boxes or the number bounding boxes) in the original image, similar to the setup in ReFocus
     \cite{refocus}.
     \item \textbf{Highlighting bounding boxes:} Highlighting the relevant chart elements by coloring the area within the
-    bounding box with a semi-transparent yellow overlay, similar to the set up in ReFocus \citep{refocus}.
+    bounding box with a semi-transparent yellow overlay, similar to the setup in ReFocus \citep{refocus}.
     \item \textbf{Upsampling:} Upsampling the original image by a factor of 2 using nearest neighbour interpolation, 
     which increases the resolution of the image and therefore the number of visual tokens, but does not alter the visual 
     content of the image. 
