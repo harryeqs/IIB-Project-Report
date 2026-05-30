@@ -1,36 +1,42 @@
-\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
 
-\subsection{Visualisation of Raw Attention and Relevancy Maps}
+\section{Visualisation of Raw Attention and Relevancy Maps}
 \label{appendix:visualisation}
 
 \begin{figure}[h!]
 \centering
-\begin{subfigure}{0.8\textwidth}
+\begin{subfigure}{0.9\textwidth}
     \centering
     \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_103_layer_25_token_8_raw_att_viz.png}
     \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_103_layer_25_token_9_raw_att_viz.png}
-    \caption{Raw attention.}
+    \caption{Raw attention at Layer 25.}
+    \vspace{0.5cm}
 \end{subfigure}
-\begin{subfigure}{0.8\textwidth}
+\hfill
+\begin{subfigure}{0.9\textwidth}
     \centering
     \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_103_token_8_rel_map_viz.png}
     \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_103_token_9_rel_map_viz.png}
     \caption{Relevancy map.}
 \end{subfigure}
-\caption[RefChartQA\_human\_test\_103 visualisation]{Visualization of raw attention and relevancy maps for
+\caption[RefChartQA\_human\_test\_103 visualisation]{Visualisation of raw attention and relevancy maps for
 final answer tokens of `RefChartQA\_human\_test\_103' (a complex-complex question). The generated
-token being explained is in bold red font (\textcolor{red}{\textbf{6}} and \textcolor{red}{\textbf{5}}).}
+token being explained is in bold red font (\textcolor{red}{\textbf{6}} and \textcolor{red}{\textbf{5}}). Both raw attention and relevancy maps show that the model focuses on the image token containing `69\%'.}
 \label{fig:103_vis}
 \end{figure}
 \begin{figure}[h!]
 \centering
-\begin{subfigure}{0.9\textwidth}
+\begin{subfigure}{0.95\textwidth}
     \centering
     \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_877_layer_25_token_0_raw_att_viz.png}
     \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_877_layer_25_token_2_raw_att_viz.png}
-    \caption{Raw attention.}
+    \caption{Raw attention at Layer 25.}
+    \vspace{0.5cm}
 \end{subfigure}
-\begin{subfigure}{0.9\textwidth}
+\hfill
+\begin{subfigure}{0.95\textwidth}
     \centering
     \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_877_token_0_rel_map_viz.png}
     \includegraphics[width=0.45\textwidth]{figures/RefChartQA_human_test_877_token_2_rel_map_viz.png}
@@ -38,12 +44,12 @@ token being explained is in bold red font (\textcolor{red}{\textbf{6}} and \text
 \end{subfigure}
 \caption[RefChartQA\_human\_test\_877 visualisation]{Visualisation of raw attention and relevancy maps for
 final answer tokens of `RefChartQA\_human\_test\_877' (a complex-complex question). The generated
-token being explained is in bold red font (\textcolor{red}{\textbf{3}} and \textcolor{red}{\textbf{4}}).}
+token being explained is in bold red font (\textcolor{red}{\textbf{3}} and \textcolor{red}{\textbf{4}}). The model assigns high attention to irrelevant background tokens, while the relevancy maps suggest that the model focuses on the image tokens containing the numbers `14.2\%' and `3.4\%', which are required to answer the question correctly.}
 \label{fig:877_vis}
 \end{figure}
 
 \clearpage
-\subsection{Visualisation of Failure Modes}
+\section{Visualisation of Failure Modes}
 \label{appendix:failure_mode_examples}
 \begin{figure}[h!]
 \centering
@@ -72,7 +78,7 @@ token being explained is in bold red font (\textcolor{red}{\textbf{3}} and \text
 
 
 \clearpage
-\subsection{Catalogue of Failure Mode Correction by Visual Editing}
+\section{Catalogue of Failure Mode Correction by Visual Editing}
 \label{appendix:failure_mode_correction}
 
 \begin{table}[h]
@@ -89,7 +95,7 @@ token being explained is in bold red font (\textcolor{red}{\textbf{3}} and \text
 \textbf{Global Blindness} & 0, 222, 558, 770, 804 \\
 \bottomrule
 \end{tabular}
-\caption[Failure Mode Catalogue]{Complete dataset mapping for the 52 diagnosed failure modes.}
+\caption[Failure Mode Catalogue]{Complete Question ID mapping of the 52 errors to the three diagnosed failure modes.}
 \label{tab:app_failure_catalog}
 \end{table}
 
@@ -117,7 +123,7 @@ token being explained is in bold red font (\textcolor{red}{\textbf{3}} and \text
 \bottomrule
 \end{tabular}
 }
-\caption[Failure Mode Correction Catalogue]{Detailed mapping of failure mode corrections across different visual editing schemes.}
+\caption[Failure Mode Correction Catalogue]{Detailed Question ID mapping of failure mode corrections across different visual editing schemes.}
 \label{tab:app_correction_matrix}
 \end{table}
 

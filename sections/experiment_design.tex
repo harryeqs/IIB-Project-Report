@@ -1,24 +1,39 @@
-\section{Experiment Design}
+\chapter{Experiment Design}
 \label{sec:experiment_design}
 
-\subsection{Dataset and Model Selection}
+\section{Dataset and Model Selection}
 \label{sec:dataset_model_selection}
-In order to have enough high-quality samples for a comprehensive analysis while also ensuring that the analysis is still 
-manageable, the `human\_test' split of \textit{RefChartQA} \citep{refchartqa} is selected for this project. This dataset 
-split contains 500 human-annotated question-answer pairs across 380 charts, each with bounding boxes on relevant chart 
-elements that can be utilised for our analysis. This dataset is an augmented subset of the original \textit{ChartQA}
-\citep{chartqa} dataset, which has been a popular benchmark for evaluating vision-language models' chart understanding
-capabilities. The selected dataset is augmented with the chart type annotations from \textit{ChartQA} \citep{chartqa}.
-Apart from the chart type annotations, the dataset is also augmented with complexity annotations
-for both the charts and the questions from \textit{ChartQA-Split} \citep{unraveling_vlm_charts} that directly augments the 
-original \textit{ChartQA} dataset. For chart complexity, if the underlying data can be summarised by a table with a single
-column, it is labelled as a simple chart and otherwise as a complex chart. For question complexity, if the 
-question only involves a single step of reasoning (e.g. reading a single value from the chart), it is labelled as a simple
-question and otherwise as a complex question. Not all samples in the \textit{ChartQA} have complexity
-annotations, so some samples in the selected dataset are marked as `unlabelled' in terms of complexity.
+In order to have enough high-quality samples for a comprehensive analysis while also ensuring that the analysis is still manageable, the `human\_test' split of \textit{RefChartQA} \citep{refchartqa} is selected for this project. This dataset split contains 500 human-annotated question-answer pairs across 380 charts, each with bounding boxes on relevant chart elements that can be utilised for our analysis. This dataset is an augmented subset of the original \textit{ChartQA} \citep{chartqa} dataset, which has been a popular benchmark for evaluating vision-language models' (VLMs') chart understanding capabilities. Some example questions are shown in Figure \ref{fig:refchartqa}.
 
+\begin{figure}[htbp]
+    \centering
+    \newlength{\myheight}
+    \setlength{\myheight}{5cm}
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[height=\myheight]{figures/RefChartQA_12.png}
+        \caption{\mbox{RefChartQA\_human\_test\_12.}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[height=\myheight]{figures/RefChartQA_163.png}
+        \caption{\mbox{RefChartQA\_human\_test\_163.}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[height=\myheight]{figures/RefChartQA_186.png}
+        \caption{\mbox{RefChartQA\_human\_test\_186.}}
+    \end{subfigure}
+    \caption[Examples of RefChartQA\_human\_test]{Examples of questions from the RefChartQA\_human\_test dataset. The corresponding questions are: \\
+    (a) ``What's the leftmost value of bar in China?'' \\
+    (b) ``What is the product of the largest value on light blue line and leftmost value on the dark blue line?'' \\
+    (c) ``What's the percentage of respondents who think food near Fukushima is not safe?''}
+    \label{fig:refchartqa}
+\end{figure}
 
-A summary of the dataset statistics is shown in Table \ref{tab:dataset_statistics}.
+The selected dataset is augmented with the chart type annotations from \textit{ChartQA} \citep{chartqa}. Apart from the chart type annotations, the dataset is also augmented with complexity annotations for both the charts and the questions from \textit{ChartQA-Split} \citep{unraveling_vlm_charts} that directly augments the original \textit{ChartQA} dataset. For chart complexity, if the underlying data can be summarised by a table with a single column, it is labelled as a simple chart and otherwise as a complex chart. For question complexity, if the question only involves a single step of reasoning (e.g., reading a single value from the chart), it is labelled as a simple question and otherwise as a complex question. Not all samples in the \textit{ChartQA} have complexity annotations, so some in the selected dataset are marked as `unlabelled' in terms of complexity. A summary of the dataset statistics is shown in Table \ref{tab:dataset_statistics}.
 
 \begin{table}[htbp]
     \centering
@@ -56,22 +71,15 @@ A summary of the dataset statistics is shown in Table \ref{tab:dataset_statistic
         \caption{Distribution by complexities.}
         \label{tab:complexity_matrix}
     \end{subtable}
-    \caption[RefChartQA\_human\_test statistics]{Statistics of the augmented \textit{RefChartQA} `human\_test' split.}
+    \caption[RefChartQA\_human\_test statistics]{Statistics of the RefChartQA\_human\_test.}
     \label{tab:dataset_statistics}
 \end{table}
 
-The vision-language model selected for this project is \textit{Qwen-3-VL-4B-Instruct} \citep{Qwen3-VL}, a 4-billion parameter 
-state-of-the-art model that has been instruction-tuned and performs well on a range of vision-language tasks. The model
-uses the SigLIP-2 architecture for vision encoder and Qwen-3-4B with 36 layers for the large language model. Following
-the DeepStack architecture \citep{deepstack}, the visual features from three distinct layers of the vision encoder are
-injected into the language model at its first three layers through a multi-layer perceptron (MLP) that compresses 
-$2 \times 2$ visual features into a single visual token \citep{Qwen3-VL}. While this multi-layer injection scheme
-modulates the numerical values of downstream attention, it does not alter the order of the tokens in the language model.
-Therefore, standard attention-based methods introduced in Section \ref{sec:explainability} can still be applied.
+The VLM selected for this project is \textit{Qwen-3-VL-4B-Instruct} \citep{Qwen3-VL}, a 4-billion-parameter state-of-the-art model that has been instruction-tuned and performs well on a range of vision-language tasks. The model uses the SigLIP-2 architecture for the vision encoder and Qwen-3-4B with 36 layers for the large language model. Following the DeepStack architecture \citep{deepstack}, the visual features from three distinct layers of the vision encoder are injected into the language model at its first three layers through a multi-layer perceptron (MLP) that compresses $2 \times 2$ visual features into a single image token \citep{Qwen3-VL} (such that each image token corresponds to $32 \times $). While this multi-layer injection scheme modulates the numerical values of downstream attention, it preserves the order of tokens within the language model, such that the image region represented by each image token does not change (i.e., the injection does not mix information from other regions into the image token). This ensures that downstream attention weights on each image token correspond to a specific region on the image, and standard attention-based methods introduced in Chapter \ref{sec:explainability} can still be faithfully applied to evaluate the importance of each region to the model's output.
 
-\subsection{Inference and Extraction of Attention and Relevancy Scores}
-For each question in the dataset, the input to the model is the chart image followed by a prompt that includes the
-question and the instruction to generate the answer, as shown in the template below.
+\section{Prompt Design and Extraction of Token Filtering}
+\label{sec:prompt_design}
+For each question in the dataset, the input to the model is the chart image followed by a prompt that includes the question and the instruction to generate the answer, as shown in the following template.
 
 \color{blue}
 \begin{verbatim}
@@ -81,102 +89,70 @@ Provide a concise answer to the question based on the chart.
 You MUST follow the output format rules:
 1. On the FINAL line of your response, output only:
    FINAL_ANSWER: <answer>
-2. The <answer> should be a short span (number, word, or short phrase) that 
-could be matched against the ground truth.
+2. The <answer> should be a short span (number, word, or short phrase) 
+that could be matched against the ground truth.
 Question: <question>
 \end{verbatim}
 \color{black}
 
-This prompt is designed to encourage the model to generate the answer directly rather than generating a long
-Chain-of-Thought (CoT) \citep{cot} style response, which complicates the analysis of attention and relevancy patterns. 
-The model's response is then parsed to extract the generated answer, which is compared with the ground truth answer 
-following the standards of the RefChartQA \citep{refchartqa} (exact match for non-numerical answers and relaxed accuracy for numerical answers
-with a tolerance of 5\%). 
+This prompt is designed to encourage the model to generate the answer directly rather than generating a long Chain-of-Thought (CoT) \citep{cot} style response, which complicates the analysis of attention and relevancy patterns. The model's response is then parsed to extract the generated answer, which is compared with the ground truth answer following the standards of the RefChartQA \citep{refchartqa} (exact match for non-numerical answers and relaxed accuracy for numerical answers with a tolerance of 5\%). 
 
-For each generated token in the model's response, the attention and relevancy scores to all
-input tokens are extracted. However, since the response contains formatting tokens (e.g. `FINAL\_ANSWER: ' and the 
-end-of-sentence token `<|im\_end|>'), only the tokens after the `FINAL\_ANSWER: ' tokens (i.e. the \textbf{final answer tokens})
-and before the end-of-sentence token are considered when computing the statistics defined in the following subsection \ref{sec:statistics} to remove the
-influence of the formatting tokens. In some cases, the model does not strictly follow the output format and does not
-generate the `FINAL\_ANSWER: ' token, in which case all generated tokens before the end-of-sentence token are considered as final answer tokens.
+For each generated token in the model's response, the attention and relevancy scores to all input tokens are extracted. However, since the response contains formatting tokens (e.g. `FINAL\_ANSWER: ' and the end-of-sentence token `<|im\_end|>'), only the tokens after the `FINAL\_ANSWER: ' tokens (i.e. the \textbf{final answer tokens}) and before the end-of-sentence token are considered when computing the statistics defined in the following Section \ref{sec:statistics} to remove the influence of the formatting tokens. In some cases, the model does not strictly follow the output format and does not generate the `FINAL\_ANSWER: ' token, in which case all generated tokens before the end-of-sentence token are considered as final answer tokens.
 
-\subsection{Definition of Key Statistics}
+\section{Attention / Relevancy Statistics across Modalities}
 \label{sec:statistics}
-Apart from visualisation of raw attention and relevancy maps, several statistics are defined to relate
-the attention or relevancy scores across input tokens to model performance, as well as to characterise the failure 
-modes of the model. These statistics are designed to be applicable to both attention and relevancy scores.
+Apart from visualisation of raw attention and relevancy maps, several statistics are defined to relate the attention or relevancy scores across input tokens to model performance, as well as to characterise the failure modes of the model. These statistics are designed to be applicable to both attention and relevancy scores.
 
-\subsubsection{Attention / Relevancy Statistics across Modalities}
-\textbf{Attention / Relevancy Mass} This statistic is defined as the sum of attention or relevancy scores across either
-all input image tokens (\textit{attention/relevancy mass on image}) or all input text tokens 
-(\textit{attention/relevancy mass on text}), averaged across all generated tokens for a given question. 
-This statistic can compare whether the model is focusing more on the image or the text input when generating an answer.
+\textbf{Attention / Relevancy Mass} This statistic is defined as the sum of attention or relevancy scores across either all input image tokens (\textit{attention/relevancy mass on image}) or all input text tokens (\textit{attention/relevancy mass on text}), averaged across all generated tokens for a given question \citep{redundancy}. \citet{redundancy} used the attention mass to assess whether the model is focusing more on the image or the text input when generating an answer token at a particular large language model layer.
 
 For a sequence of final answer tokens of length $T$, the mass on image is defined as:
 \begin{equation}
-    M_\mathcal{I} = \frac{1}{T} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} A_{t,i} \, ,
+    M_\mathcal{I} = \frac{1}{T} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} A_{t,i}
 \end{equation}
 and the mass on text is defined as:
 \begin{equation}
-    M_\mathcal{T} = \frac{1}{T} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} A_{t,j} \, ,
+    M_\mathcal{T} = \frac{1}{T} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} A_{t,j}
 \end{equation}
 where $A_{t,i}$ is the attention or relevancy score from the final answer token at time step $t$ to the input token $i$, 
 $\mathcal{I}$ is the set of indices for image tokens, and $\mathcal{T}$ is the set of indices for text tokens.
 
-
-\textbf{Attention / Relevancy Mean} This statistic is defined as the mean of attention or relevancy scores across either
-all input image tokens (\textit{attention/relevancy mean on image}) or all input text tokens 
-(\textit{attention/relevancy mean on text}), averaged across all final answer tokens for a given question. Similar to the mass statistic, this statistic can also compare whether the model is focusing more on the image or the text input, but is
-normalised by the number of tokens in each modality, and is therefore less affected by the difference in the number
-of tokens between the two modalities.
+\textbf{Attention / Relevancy Mean} This statistic is defined as the mean of attention or relevancy scores across either all input image tokens (\textit{attention/relevancy mean on image}) or all input text tokens (\textit{attention/relevancy mean on text}), averaged across all final answer tokens for a given question. Similar to the mass statistic, this statistic can also assess whether the model is focusing more on the image or the text input, but is normalised by the number of tokens in each modality, and is therefore less affected by the difference in the number of tokens between the two modalities.
 
 For a sequence of final answer tokens of length $T$, the mean on image is defined as:
 \begin{equation}
-    \bar{A}_\mathcal{I} = \frac{1}{T \cdot |\mathcal{I}|} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} A_{t,i} \, ,
+    \bar{A}_\mathcal{I} = \frac{1}{T \cdot |\mathcal{I}|} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} A_{t,i}
 \end{equation}
 and the mean on text is defined as:
 \begin{equation}
-    \bar{A}_\mathcal{T} = \frac{1}{T \cdot |\mathcal{T}|} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} A_{t,j} \, ,
+    \bar{A}_\mathcal{T} = \frac{1}{T \cdot |\mathcal{T}|} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} A_{t,j}
 \end{equation}
 where $|\mathcal{I}|$ and $|\mathcal{T}|$ denote the number of image and text tokens, respectively.
 
-\textbf{Attention / Relevancy Entropy} This statistic can characterise the concentration of attention or relevancy scores 
-across tokens in each modality, with a lower entropy indicating that the model's focus is more concentrated on a smaller
-number of tokens, while a higher entropy indicates that the model's focus is more dispersed across a larger number of 
-tokens. Normalisation is applied to the attention or relevancy scores across tokens in each modality, such that they sum 
-to 1 before calculating the entropy:
+\textbf{Attention / Relevancy Entropy} This statistic can characterise the concentration of attention or relevancy scores across tokens in each modality, with a lower entropy indicating that the model's focus is more concentrated on a smaller number of tokens, while a higher entropy indicates that the model's focus is more dispersed across a larger number of tokens following \citet{focusing} and \citet{spotlight}. The entropy takes the form of Shannon entropy \citep{shannon}:
 \begin{equation}
-    p_{t,i} = \frac{A_{t,i}}{\sum_{k \in \mathcal{I}} A_{t,k}} \, , \quad p_{t,j} = \frac{A_{t,j}}{\sum_{l \in \mathcal{T}} A_{t,l}} \, ,
+    p_{t,i} = \frac{A_{t,i}}{\sum_{k \in \mathcal{I}} A_{t,k}} \, , \quad p_{t,j} = \frac{A_{t,j}}{\sum_{l \in \mathcal{T}} A_{t,l}}
 \end{equation}
-where $p_{t,i}$ and $p_{t,j}$ represent the normalised attention or relevancy scores from the final answer token at time 
-step $t$ to the input image token $i$ and text token $j$, respectively.
+where $p_{t,i}$ and $p_{t,j}$ represent the normalised attention or relevancy scores from the final answer token at time step $t$ to the input image token $i$ and text token $j$, respectively.
 
 For a sequence of final answer tokens of length $T$, the entropy on image is defined as:
 \begin{equation}
-    H_\mathcal{I} = - \frac{1}{T} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} p_{t,i} \log p_{t,i} \, ,
+    H_\mathcal{I} = - \frac{1}{T} \sum_{t=1}^{T} \sum_{i \in \mathcal{I}} p_{t,i} \log p_{t,i}
 \end{equation}
 and the entropy on text is defined as:
 \begin{equation}
     H_\mathcal{T} = - \frac{1}{T} \sum_{t=1}^{T} \sum_{j \in \mathcal{T}} p_{t,j} \log p_{t,j} \, .
 \end{equation}
 
-\subsubsection{Spatial Alignment with Annotated Relevant Elements} 
-To evaluate how well the model's attention or relevancy scores align with the annotated relevant chart elements for each question, two types of
-annotations are employed:
+\section{Spatial Alignment with Annotated Relevant Elements}
+\label{sec:alignment}
+To evaluate how well the model's attention or relevancy scores align with the annotated relevant chart elements for each question, two types of annotations are employed:
 \begin{enumerate}
-    \item \textbf{Ground Truth Bounding Boxes from RefChartQA:} These bounding boxes from the RefChartQA dataset 
-    typically encompass entire relevant visual elements, such as a bar in a bar chart or a point in a line chart.
+    \item \textbf{Ground Truth Bounding Boxes from RefChartQA:} These bounding boxes from the RefChartQA dataset typically encompass entire relevant visual elements, such as a bar in a bar chart or a point in a line chart.
     \item \textbf{Bounding Boxes around Numerical Values:} These bounding boxes are extracted by applying OCR using 
-    \textit{PP-OCRv5} \citep{ppocrv5} to extract bounding boxes of text in the chart, then filtering the OCR results to 
-    retain only the numerical values by regular expression.
+    \textit{PP-OCRv5} \citep{ppocrv5} to extract bounding boxes of text in the chart, then filtering the OCR results to retain only the numerical values by regular expression.
 \end{enumerate}
 
-However, such bounding boxes are at pixel level, while the attention or relevancy scores are at token level, each 
-representing $32 \times 32$ pixels (since each visual token in the LLM layers corresponds to $2 \times 2$ of the 
-$16 \times 16$ patch in the original image, as discussed in Section \ref{sec:dataset_model_selection}).
-To align the granularity between the two, the bounding boxes are converted into binary masks at the same resolution as 
-the visual tokens, where a token is labelled as relevant if its intersection length with the bounding box along both the horizontal and vertical axes exceeds 25\% of the token's dimension (i.e. 8 pixels). 
-Figure \ref{fig:bounding_box_masks} shows an example of the bounding boxes and the corresponding binary masks.
+However, such bounding boxes are at the pixel level, while the attention or relevancy scores are at the token level, each representing $32 \times 32$ pixels. To align the granularity between the two, the bounding boxes are converted into binary masks at the same resolution as the image tokens, where a token is labelled as relevant if its intersection length with the bounding box along both the horizontal and vertical axes exceeds 25\% of the token's dimension (i.e. 8 pixels). Figure \ref{fig:bounding_box_masks} shows an example of the bounding boxes and the corresponding binary masks.
 
 \begin{figure}[htbp]
     \centering
@@ -198,72 +174,45 @@ Figure \ref{fig:bounding_box_masks} shows an example of the bounding boxes and t
 
 The bounding box masks can then be compared with the attention or relevancy scores on image tokens using two statistics:
 
-\textbf{Attention / Relevancy Ratio} This statistic is defined as the ratio of the mean attention or relevancy scores on
-the tokens labelled as relevant by the bounding box masks to the mean attention or relevancy scores on the tokens 
-labelled as irrelevant. A higher ratio indicates that the model is focusing more on the relevant tokens compared to the
-irrelevant tokens, and therefore has a better spatial alignment with the annotated relevant elements.
+\textbf{Attention / Relevancy Ratio} This statistic is defined as the ratio of the mean attention or relevancy scores on the tokens labelled as relevant by the bounding box masks to the mean attention or relevancy scores on the tokens labelled as irrelevant. A higher ratio indicates that the model is focusing more on the relevant tokens compared to the irrelevant tokens, and therefore has a better spatial alignment with the annotated relevant elements.
 
 For a sequence of final answer tokens of length $T$, the ratio for the bounding box mask $\mathcal{B}$ is defined as:
 \begin{equation}
     R_{\mathcal{B}} = \frac{1}{T} \sum_{t=1}^T \frac{\frac{1}{|\mathcal{B}|} \sum_{i \in \mathcal{B}} A_{t,i}}{\frac{1}{|\bar{\mathcal{B}}|} \sum_{i \in \bar{\mathcal{B}}} A_{t,i}} \, ,
 \end{equation}
-where $\mathcal{B}$ is the set of indices for tokens labelled as relevant by the bounding box mask, $\bar{\mathcal{B}}$ 
-is the set of indices for tokens labelled as irrelevant, and $|\mathcal{B}|$ and $|\bar{\mathcal{B}}|$ denote the number 
-of relevant and irrelevant tokens, respectively.
+where $\mathcal{B}$ is the set of indices for tokens labelled as relevant by the bounding box mask, $\bar{\mathcal{B}}$ is the set of indices for tokens labelled as irrelevant, and $|\mathcal{B}|$ and $|\bar{\mathcal{B}}|$ denote the number of relevant and irrelevant tokens, respectively.
 
-\textbf{Precision at Top-1\%} This statistic is defined as the fraction of the top 1\% of tokens with the highest attention
-or relevancy scores that are labelled as relevant by the bounding box masks. A higher precision indicates that the 
-model's most focused tokens are more likely to be relevant according to the bounding box annotations.
+\textbf{Precision at Top-1\%} This statistic is defined as the fraction of the top 1\% of tokens with the highest attention or relevancy scores that are labelled as relevant by the bounding box masks. A higher precision indicates that the model's most focused tokens are more likely to be relevant according to the bounding box annotations.
 
 For a sequence of final answer tokens of length $T$, the precision at top-1\% for the bounding box mask $\mathcal{B}$ is defined as:
 \begin{equation}
     P_{\mathcal{B}} = \frac{1}{T} \sum_{t=1}^{T} \frac{|\{i \in \mathcal{B} : A_{t,i} \text{ in the top 1\% of } A_{t,:}\}|}{|\{i : A_{t,i} \text{ in the top 1\% of } A_{t,:}\}|} \, ,
 \end{equation}
-where $A_{t,:}$ represents the attention or relevancy scores from the final answer token at time step $t$ to all input 
-tokens, and $\{i : A_{t,i} \text{ is in the top 1\% of } A_{t,:}\}$ is the set of indices for the top 1\% of tokens with 
-the highest attention or relevancy scores.
+where $A_{t,:}$ represents the attention or relevancy scores from the final answer token at time step $t$ to all input tokens, and $\{i : A_{t,i} \text{ is in the top 1\% of } A_{t,:}\}$ is the set of indices for the top 1\% of tokens with the highest attention or relevancy scores.
 
-\subsection{Selection of Target Attention Layer}
-To determine the most relevant layer of the language model for further analysis, \textit{attention mass on image}
-introduced in Section \ref{sec:statistics} is calculated across all the 36 LLM layers of Qwen-3-VL-4B-Instruct. 
-The assumption is that the layer with the highest attention mass on image indicates stronger cross-modal interaction and 
-is therefore more relevant for analysing where in the image the model focuses its attention. For each layer, 
-the attention mass on image is averaged across all attention heads in the layer and across all final answer tokens for a given question.
-The results are shown in Figure \ref{fig:attention_mass}, demonstrating that Layer 25 has the highest attention
-mass on image. This result is consistent with the findings of \citep{mllms_know}, which shows the Qwen models attend to
-the region of interest in the image in mid-to-late layers of the language model. It is also observed that the attention 
-mass on image for correctly answered questions is consistently higher than for incorrectly answered questions,
-again agreeing with the observations in \citep{mllms_know}.
-Consequently, all subsequent analyses will focus on the attention scores averaged across all attention heads in Layer 25 
-of the language model.
+\section{Selection of Target Attention Layer}
+To determine the most relevant layer of the language model for further analysis, attention mass on image introduced in Section \ref{sec:statistics} is measured across all the 36 LLM layers of Qwen-3-VL-4B-Instruct on the selected RefChartQA\_human\_test dataset. The assumption is that the layer with the highest attention mass on image indicates stronger cross-modal interaction and is therefore more relevant for analysing where in the image the model focuses its attention. For each layer, the attention mass on image is averaged across all attention heads in the layer and across all final answer tokens for a given question. 
+
+The results are shown in Figure \ref{fig:attention_mass}, demonstrating that Layer 25 has the highest attention mass on image. This result is consistent with the findings of \citet{mllms_know} and \citet{whats_in}, which show that VLMs attend to the region of interest in the image in mid-to-late layers of the language model. It is also observed that the attention mass on image for correctly answered questions is consistently higher than for incorrectly answered questions, again agreeing with the observations by \citet{mllms_know}. Consequently, all subsequent analyses will focus on the attention scores averaged across all attention heads in Layer 25 of the language model.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/attention_mass.png}
-    \caption[Attention mass across language model layers]{Attention mass on image across different layers of the 
-    language model. The shadowed area represents 1 standard deviation.}
+    \caption[Attention mass across language model layers]{Attention mass on image (described in Section \ref{sec:statistics}) across different layers of the language model of Qwen-3-VL-4B-Instruct measured on the selected RefChartQA\_human\_test dataset. The shadowed area represents 1 standard deviation.}
     \label{fig:attention_mass}
 \end{figure}
 
 
-\subsection{Visual Editing Schemes}
+\section{Visual Editing Schemes}
 \label{sec:visual_editing}
-Two visual editing schemes are applied to investigate how the model's attention and relevancy patterns change when the 
-visual input is altered:
+Three visual editing schemes are applied to investigate how the model's attention and relevancy patterns change when the visual input is altered:
 \begin{enumerate}
-    \item \textbf{Drawing bounding boxes:} Drawing a red bounding box around the relevant chart elements (either 
-    the RefChartQA bounding boxes or the number bounding boxes) in the original image, similar to the setup in ReFocus
-    \cite{refocus}.
-    \item \textbf{Highlighting bounding boxes:} Highlighting the relevant chart elements by coloring the area within the
-    bounding box with a semi-transparent yellow overlay, similar to the setup in ReFocus \citep{refocus}.
-    \item \textbf{Upsampling:} Upsampling the original image by a factor of 2 using nearest neighbour interpolation, 
-    which increases the resolution of the image and therefore the number of visual tokens, but does not alter the visual 
-    content of the image. 
+    \item \textbf{Drawing bounding boxes:} Drawing a red bounding box around the relevant chart elements (either the RefChartQA bounding boxes or the number bounding boxes) in the original image, similar to the setup in ReFocus \cite{refocus}.
+    \item \textbf{Highlighting bounding boxes:} Highlighting the relevant chart elements by colouring the area within the bounding box with a semi-transparent yellow overlay, similar to the setup in ReFocus \citep{refocus}.
+    \item \textbf{Upsampling:} Upsampling the original image by a factor of 2 using nearest neighbour interpolation, which increases the resolution of the image and therefore the number of image tokens, but does not alter the visual content of the image.
 \end{enumerate}
 
-In order to test the model's reliance on the relevant chart elements, blocking is also applied as a control condition,
-where the area within the bounding box is blacked out. This is expected to significantly reduce the model's performance
-if it relies heavily on these elements.
+In order to test the model's reliance on the relevant chart elements, blocking is also applied as a control condition, where the area within the bounding box is blacked out. This is expected to significantly reduce the model's performance if it relies heavily on these elements. Examples of the visual editing schemes are shown in Figure \ref{fig:visual_editing_schemes}.
 
 \begin{figure}
     \centering
@@ -285,7 +234,10 @@ if it relies heavily on these elements.
         \caption{Blocking.}
     \end{subfigure}
     \caption[Examples of visual editing]{Example of the three visual editing schemes 
-    (RefChartQA\_human\_test\_0). The relevant chart element is highlighted with a red bounding box in (a) and a yellow 
+    (RefChartQA\_human\_test\_0) introduced in Section \ref{sec:visual_editing}. The relevant chart element is highlighted with a red bounding box in (a) and a yellow 
     overlay in (b), while it is blacked out in (c).}
     \label{fig:visual_editing_schemes}
 \end{figure}
+
+\section{Summary}
+This chapter established the experimental framework for analysing the spatial focus of Qwen-3-VL-4B-Instruct on the RefChartQA\_human\_test dataset. Three statistical quantities are defined for the attention and relevancy maps across the visual and textual modalities, namely mass, mean and entropy. Meanwhile, token-level attention and relevancy maps are to be evaluated against pixel-level ground truth and OCR-derived bounding boxes through the attention ratio and precision at the top 1\% most important tokens. Furthermore, Layer 25 of the language model of Qwen-3-VL-4B-Instruct was identified as the critical layer for attention analysis, since it has the largest attention mass on the image. Finally, three visual editing schemes (drawing, highlighting and upsampling) alongside blocking are introduced. Overall, this framework serves as the basis for the analysis in the next chapter.

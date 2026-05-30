@@ -1,93 +1,49 @@
-\section{Explainability of Vision-Language Models}
+\chapter{Explainability of Vision-Language Models}
 \label{sec:explainability}
 
-\subsection{Attention and Attention Rollout}
-Attention mechanisms are a fundamental component of the Transformer architecture \citep{transformer} used in
-vision-language models. Modern vision-language models are typically decoder-only architectures, where
-multi-head self-attention is used to process the input text and image features and generate tokens
-in an autoregressive manner (i.e. generating one token at a time, where each generated token is fed back into the model as input for the next token generation).
-The inclusion of multiple attention heads allows the model to capture different types of relationships
-and interactions between the input tokens. The scaled dot-product attention mechanism
-is commonly used, where the attention weights are computed based on the similarity between the query, key and value
-vectors corresponding to each token:
+\section{Attention Mechanism}
+The Attention mechanism is a fundamental component of the Transformer architecture \citep{transformer} used in vision-language models (VLMs). Modern VLMs typically employ decoder-only architectures, where multi-head self-attention is used to process the input text and image features and guide the model to generate tokens in an autoregressive manner (i.e. generating one token at a time, where each generated token is fed back into the model as input for the next token generation). The inclusion of multiple attention heads allows the model to capture different types of relationships and interactions between the input tokens \citep{interpreting_clip}. Specifically, \citet{interpreting_clip} demonstrated that individual attention heads in CLIP exhibit particular roles, such as identifying colour and shapes. The scaled dot-product attention mechanism is commonly used, where the attention weights are computed based on the similarity between the query, key and value vectors corresponding to each token:
 \begin{equation}
     \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
 \end{equation}
-where $Q$, $K$, and $V$ are the query, key, and value matrices containing vectors for each token, respectively, 
-and $d_k$ is the dimensionality of the key vectors \citep{transformer}. At each attention layer, the attention weights
-modulate the contribution of each token to the output representation, allowing the model to focus on relevant information
-and capture complex dependencies between tokens. Due to this property, attention weights have been
-used as a basic form of explainability for vision-language models, where the attention weights are often
-visualised as heatmaps to show which input tokens the model is attending to when generating a particular output token.
-For example, \citet{mllms_know} and \citet{api} use attention heatmaps to show that the model is able to attend to the
-relevant region of the input image when generating the answer to a question about the image. 
+where $Q$, $K$, and $V$ are the query, key, and value matrices containing vectors for each token, respectively, and $d_k$ is the dimensionality of the key vectors \citep{transformer}. 
 
-However, the raw attention weights can be noisy and difficult to interpret in fine-grained detail due to the large number of attention heads
-and layers in modern vision-language models, and information originating from different tokens gets increasingly mixed throughout
-the network, making it challenging to reliably trace the true contribution of individual input tokens \citep{attention_flow}. 
-To address this issue, \citet{attention_flow} proposes a method called Attention Rollout, information from different attention
-heads and layers is aggregated by recursively multiplying the renormalised sum (such that each matrix sum to 1) of the attention weights and the identity matrix at each
-layer. The identity matrix is added to account for the residual connections in the Transformer architecture, which allow
-information to bypass the attention layers and flow directly from the input to the output \citep{attention_flow}. Mathematically, the attention 
-rollout can be expressed as:
+At each attention layer, the attention weights modulate the contribution of each token to the output representation, allowing the model to focus on relevant information and capture complex dependencies between tokens. Due to this property, attention weights have been used as a basic form of explainability for Transformer-based models \citep{bert_attention}. For VLMs, the attention weights are often visualised as heatmap overlays on the input image to show which region in the image the model is attending to when generating a particular output token. For example, \citet{mllms_know} and \citet{api} use attention heatmaps to show that the model is able to attend to the relevant region of the input image when generating the answer to a question about the image.
+
+However, the raw attention weights can be noisy and difficult to interpret in fine-grained detail due to the large number of attention heads and layers in modern vision-language models, and information originating from different tokens gets increasingly mixed throughout the network, making it challenging to reliably trace the true contribution of individual input tokens \citep{attention_flow}.
+
+\section{Attention Rollout}
+\label{sec:attention_rollout}
+To address the information mixing issue of raw attention mentioned above, \citet{attention_flow} proposed the Attention Rollout, in which information from different attention heads and layers is aggregated by recursively multiplying the renormalised sum (such that each matrix sums to 1) of the attention weights and the identity matrix at each layer. The identity matrix is added to account for the residual connections in the Transformer architecture, which allow information to bypass the attention layers and flow directly from the input to the output \citep{attention_flow}. Mathematically, the attention rollout can be expressed as:
 \begin{align}
-    \hat{\mathbf{A}}^{(l)} &= 0.5 \, \mathbb{E}_h\left[\mathbf{A}_h(l)\right] +  0.5 \, \mathbf{I} \\
+    \hat{\mathbf{A}}^{(l)} &= 0.5 \, \mathbb{E}_h\left[\mathbf{A}_h^{(l)}\right] +  0.5 \, \mathbf{I} \\
     \textit{Attention Rollout} &= \prod_{l=1}^L \hat{\mathbf{A}}^{(l)}
 \end{align}
-where $\mathbf{A}_h(l)$ is the attention weight matrix for head $h$ at layer $l$, $\mathbb{E}_h$ 
-denotes the average over all attention heads, and $\mathbf{I}$ is the identity matrix \citep{attention_flow}.
-The Vision Transformer (ViT) paper \citep{vit} included attention rollout visualisations to show that the model is
-able to attend to the relevant regions of the input image when performing image classification tasks.
+where $\mathbf{A}_h^{(l)}$ is the attention weight matrix for head $h$ at layer $l$, $\mathbb{E}_h$ denotes the average over all attention heads, and $\mathbf{I}$ is the identity matrix \citep{attention_flow}. The Vision Transformer (ViT) paper \citep{vit} included attention rollout visualisations to show that the model is able to attend to the relevant regions of the input image when performing image classification.
 
-However, both attention and attention rollout suffer from the issue of spurious correlations, where the model may attend
-to irrelevant tokens that may be correlated with the correct answer in the training data, leading to misleading explanations.
-The visual attention sink phenomenon has been observed in vision-language models, where the model assigns disproportionately
-high attention weights to a few tokens in the background that are not relevant to the question, even when the model correctly
-answers the question \citep{visual_attention_sink}. It was found by \citet{visual_attention_sink} that removing these background
-tokens with high attention weights does not impact the model's performance, suggesting that the high attention weights
-assigned to these tokens are spurious and do not reflect the true contribution of these tokens to the model's output.
+However, both attention and attention rollout suffer from the issue of spurious correlations, where the model may attend to irrelevant tokens that may be correlated with the correct answer in the training data, leading to misleading explanations \citep{attention_interpretability}. The visual attention sink phenomenon has been observed in VLMs, where the model assigns disproportionately high attention weights to a few tokens in the background that are not relevant to the question, even when the model correctly answers the question \citep{visual_attention_sink}. It was found by \citet{visual_attention_sink} that removing these background tokens with high attention weights does not impact the model's performance, suggesting that the high attention weights assigned to these tokens are spurious and do not reflect the true contribution of these tokens to the model's output.
 
-\subsection{Gradient-Based Methods}
-Another class of explainability methods for vision-language models is gradient-based methods, which compute the
-gradients of the model's output with respect to the input tokens to determine the importance of each token. A classic
-example is the GradCAM (Gradient-weighted Class Activation Mapping) \citep{gradcam} method, which was originally designed
-for convolutional neural networks (CNNs) but can be adapted for Transformers. GradCAM computes the gradients
-of the output class with respect to the last hidden layer of the model and uses these gradients to weight the activations
-of the last hidden layer to generate a heatmap that highlights the important regions of the input image. However, this
-method is based only on the last hidden layer and may not capture the full contribution of all layers.
+\section{Gradient-Based Methods}
+Another class of explainability methods for vision-language models is gradient-based methods, which compute the gradients of the model's activation score on each output class with respect to the input tokens to determine the importance of each token. A classic example is the GradCAM (Gradient-weighted Class Activation Mapping) \citep{gradcam} method, which was originally designed for convolutional neural networks (CNNs) but can be adapted for Transformers. GradCAM computes the gradients of the output class with respect to the last hidden layer of the model and uses these gradients to weight the activations of the last hidden layer to generate a heatmap that highlights the important regions of the input image. However, this method is based only on the last hidden layer and may not capture the full contribution of all layers.
 
-
-\subsection{Relevancy Maps}
-To effectively account for all layers and attention heads in a Transformer-based vision-language model,
-\citet{transformer_interpretability} proposed a method that computes the relevance of the attention layer by applying 
-layer-wise relevance propagation, and use the relevance scores to weight the gradient of the model's output with respect
-to each attention matrix in the layer:
+\section{Relevancy Maps}
+To effectively account for all layers and attention heads in a Transformer-based vision-language model, \citet{transformer_interpretability} proposed a method that computes the relevance of the attention layer by applying layer-wise relevance propagation, and uses the relevance scores to weight the gradient of the model's output with respect to each attention matrix in the layer:
 \begin{align}
     \bar{\mathbf{A}}^{(l)} &= \mathbf{I} + \mathbb{E}_h \left[\left(\nabla \mathbf{A}_h^{(l)} \odot \mathbf{R}^{(l)}\right)^+\right] \\
     \mathbf{C} &= \prod_{l=1}^L \bar{\mathbf{A}}^{(l)}
 \end{align}
-where $\mathbf{R}^{(l)}$ is the relevance score for layer $l$, $\nabla \mathbf{A}_h^{(l)}$ is the gradient of the 
-model's output with respect to the attention matrix for head $h$ at layer $l$, and $\odot$ denotes element-wise 
-multiplication (Hadamard product) \citep{transformer_interpretability}. 
-The resulting relevancy map $\mathbf{C}$ provides a more comprehensive explanation of the model's decision-making process.
+where $\mathbf{R}^{(l)}$ is the relevance score for layer $l$, $\nabla \mathbf{A}_h^{(l)}$ is the gradient of the model's output with respect to the attention matrix for head $h$ at layer $l$, and $\odot$ denotes element-wise multiplication (Hadamard product) \citep{transformer_interpretability}. The resulting relevancy map $\mathbf{C}$ provides a more comprehensive explanation of the model's decision-making process.
 
 To simplify the computation of the relevance scores, \citet{relevancy_map} propose an iterative method:
 \begin{align}
     \bar{\mathbf{A}}^{(l)} &= \mathbb{E}_h \left[\left(\nabla \mathbf{A}_h^{(l)} \odot \mathbf{A}_h^{(l)}\right)^+\right] \\
     \mathbf{R}^{(l)} &= \mathbf{R}^{(l-1)} + \bar{\mathbf{A}}^{(l)} \cdot \mathbf{R}^{(l-1)}
 \end{align}
-where the relevance scores are initialised at the input layer as $\mathbf{R}^{(1)} = \mathbf{I}$. 
-The relevancy matrix at the final layer is taken as the final relevancy map, without the need to weight the attention gradients 
-with the relevance scores.
+where the relevance scores are initialised at the input layer as $\mathbf{R}^{(1)} = \mathbf{I}$. The relevancy matrix at the final layer is taken as the final relevancy map, without the need to weight the attention gradients with the relevance scores.
 
-\subsection{Evaluation of Explainability Methods}
-Evaluating the quality of explainability methods for vision-language models is a challenging task, as there is no
-ground truth explanation to compare against. A standard approach is to perform perturbation tests, as employed by
-\citet{relevancy_map}, where input tokens are iteratively removed (masked out by black) based on their importance as determined
-by the explainability method, and the model's performance is measured after each removal. For positive
-perturbation tests, the most important tokens are removed first, and a good explainability method should lead to a
-sharp decline in the model's performance as more important tokens are removed, hence a small area under the curve (AUC)
-of the removal ratio-performance curve. For negative perturbation tests, the least important tokens are removed first,
-and a good explainability method should lead to a slow decline in the model's performance as more unimportant tokens are
-removed, followed by a sharp decline when the most important tokens are removed at the end, hence a large AUC of the
-removal ratio-performance curve.
+\section{Evaluation of Explainability Methods}
+\label{sec:perturbation_test}
+Evaluating the quality of explainability methods for vision-language models is a challenging task, as there is no ground truth explanation to compare against. A standard approach is to perform perturbation tests, as employed by \citet{relevancy_map}, where input tokens are iteratively removed (masked out by black) based on their importance as determined by the explainability method, and the model's performance is measured after each removal. For positive perturbation tests, the most important tokens are removed first, and a good explainability method should lead to a sharp decline in the model's performance as more important tokens are removed, hence a small area under the curve (AUC) of the removal ratio-performance curve. For negative perturbation tests, the least important tokens are removed first, and a good explainability method should lead to a slow decline in the model's performance as more unimportant tokens are removed, followed by a sharp decline when the most important tokens are removed at the end, hence a large AUC of the removal ratio-performance curve.
+
+\section{Summary}
+In summary, this chapter reviewed the evolution of explainability methods for Transformer-based vision-language models. While raw attention weights are straightforward to extract, they fail to account for the information mixing across deeply stacked layers. Attention rollout addresses this by incorporating residual connections and taking the product across layers, yet remains susceptible to spurious correlations and suffers from the visual attention sink phenomenon. Alternatively, GradCAM use the gradient of the output activations to evaluate the importance of each input feature. Finally, relevancy maps combine both attention weights and backpropagated gradients to capture multi-head and multi-layer interactions. These explainability methods are traditionally evaluated via perturbation tests. The next chapter will introduce the experimental design of this project and define statistical quantities extracted from the raw attention and relevancy maps.

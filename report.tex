@@ -1,5 +1,4 @@
-\documentclass[12pt, a4paper]{article}
-
+\documentclass[12pt, a4paper]{report}
 % ── Fonts ────────────────────────────────────────────────────────────────────
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -32,6 +31,15 @@
   \renewcommand{\headrulewidth}{0.4pt}
 }
 
+\usepackage{chngcntr}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\normalfont\LARGE\bfseries}{\thechapter}{1em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{-30pt}{10pt}
+
 % ── Hyperlinks & references ───────────────────────────────────────────────────
 \usepackage[
   colorlinks = true,
@@ -61,6 +69,7 @@
 \newcommand{\supervisorname}{Professor Bill Byrne}
 \newcommand{\submissiondate}{June 2026}
 \newcommand{\coursename}{\scshape Part IIB Project Final Report}
+\renewcommand{\bibname}{References}
 
 % ─────────────────────────────────────────────────────────────────────────────
 \begin{document}
@@ -127,16 +136,14 @@
 
 % ── References ───────────────────────────────────────────────────────────────
 \newpage
-\addcontentsline{toc}{section}{References}
+\addcontentsline{toc}{chapter}{References}
 \singlespacing
-\small
 \bibliographystyle{apalike}     % change style as required (e.g. plain, apalike)
 \bibliography{references}        % references.bib in the same directory
 
 % ── Appendices ───────────────────────────────────────────────────────────────
 \newpage
-\addcontentsline{toc}{section}{Appendix} 
-\section*{Appendix}
+\addcontentsline{toc}{chapter}{Appendices}
 \begin{appendices}
   \input{sections/appendix}
 \end{appendices}

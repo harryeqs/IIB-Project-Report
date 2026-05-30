@@ -1,28 +1,18 @@
-\section*{\centering Technical Abstract}
+\renewcommand{\abstractname}{\Large Technical Abstract}
+\begin{abstract}
+\thispagestyle{empty}
 
-Vision-Language Models (VLMs) have demonstrated remarkable capabilities in data-driven chart understanding, 
-yet their internal decision-making processes remain opaque, raising risks of hallucinations biased by language priors. 
-This project systematically evaluates post-hoc explainability methods to uncover the internal visual focus of VLMs 
-during chart reasoning. 
+Vision-Language Models (VLMs) have demonstrated remarkable capabilities in data-driven chart understanding, yet their internal decision-making processes remain opaque, raising risks of hallucinations biased by language priors. This project systematically evaluates post-hoc explainability methods to uncover the internal visual focus of VLMs during chart reasoning. 
 
-Using the state-of-the-art Qwen-3-VL-4B-Instruct model, the raw attention and relevancy maps 
-on the human-annotated split of the RefChartQA dataset are analysed. Layer-wise analysis of raw attention reveals that 
-Layer 25 of the large language model backbone in Qwen-3-VL-4B-Instruct exhibits the strongest cross-modal interactions, 
-with correctly answered questions yielding higher attention mass on images than incorrect ones. 
+Using the state-of-the-art Qwen-3-VL-4B-Instruct model, the raw attention and relevancy maps on the human-annotated split of the RefChartQA dataset are analysed. Layer-wise analysis of raw attention reveals that Layer 25 of the large language model backbone in Qwen-3-VL-4B-Instruct exhibits the strongest cross-modal interactions, with correctly answered questions yielding higher attention mass on images than incorrect ones. 
 
-Perturbation tests confirm the quantitative faithfulness of both raw attention and relevancy maps, while qualitative 
-visualisations demonstrate that relevancy maps are superior in mitigating the "visual attention sink" phenomenon and 
-highlighting semantically crucial text and chart elements. 
+Perturbation tests confirm the quantitative faithfulness of both raw attention and relevancy maps, while qualitative visualisations demonstrate that relevancy maps are superior in mitigating the "visual attention sink" phenomenon and highlighting semantically crucial text and chart elements. 
 
-Furthermore, this project investigates the impact of visual editing schemes, including drawing and highlighting relevant
-chart elements, and upsampling the input image to a higher resolution, on the model's behavioral and internal focus.
-It was found that drawing and highlighting leads to a performance drop without significant changes is relevancy statistics,
-while upsampling is able to boost the model's performance.
+Furthermore, this project investigates the impact of visual editing schemes, including drawing and highlighting relevant chart elements, as well as upsampling the input image to a higher resolution, on the model's behaviour and internal focus. The results showed that drawing bounding boxes around or highlighting relevant chart elements degrades accuracy, whereas upsampling can boost the model's performance.
 
-The relevancy maps are used to categorise model failure modes into Focus Failure, Reasoning Failure, and Global Blindness. 
-Guided by this diagnostic framework, it was found that training-free visual editings are able to correct some of the 
-failures despite causing the global performance drops, with upsampling delivering the most 
-robust correction across all modes, boosting local resolution and providing richer token representations. 
+The relevancy maps are used to categorise model failure modes into Focus Failure, Reasoning Failure, and Global Blindness. Guided by this diagnostic framework, it was found that training-free visual editing can correct some of the failures despite causing the global performance to drop, with upsampling delivering the most robust correction across all modes, boosting local resolution and providing richer token representations. 
 
-These findings offer critical insights into the internal alignment of VLMs which could inform the design of
- more interpretable and reliable multimodal assistants in high-stakes domains.
+These findings offer critical insights into the internal alignment of VLMs, which could inform the design of more interpretable and reliable multimodal assistants in high-stakes domains.
+
+    
+\end{abstract}
