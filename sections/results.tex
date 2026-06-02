@@ -22,7 +22,7 @@
 \textbf{Overall Performance}  & \textbf{Total} & \textbf{500} & \textbf{88.4} \\
 \bottomrule
 \end{tabular}
-\caption{Qwen-3-VL-4B-Instruct performance across chart typologies and question complexities in RefChartQA\_human\_test, following the setup in Section \ref{sec:prompt_design}.}
+\caption[Model performance across chart typologies and question complexities]{Qwen-3-VL-4B-Instruct performance across chart typologies and question complexities in RefChartQA\_human\_test, following the setup in Section \ref{sec:prompt_design}.}
 \label{tab:vqa_accuracy}
 \end{table}
 
@@ -89,11 +89,11 @@ faithfulness.}
     \caption{Relevancy map.}
 \end{subfigure}
 \caption[RefChartQA\_human\_test\_4 visualisation]{Visualisation of raw attention and relevancy maps for
-final answer tokens of `RefChartQA\_human\_test\_4' (a simple-complex question). The image visualisation uses the viridis colourmap, where yellow indicates higher attention/relevancy and purple indicates lower. The text visualisation uses the red colourmap, where darker red indicates higher attention/relevancy and lighter red indicates lower. The generated token being explained is in bold red font (\textcolor{red}{\textbf{2}} and \textcolor{red}{\textbf{3}}).}
+final answer tokens of RefChartQA\_human\_test\_4 (a simple-complex question). The image visualisation uses the viridis colourmap, where yellow indicates higher attention/relevancy and purple indicates lower. The text visualisation uses the red colourmap, where darker red indicates higher attention/relevancy and lighter red indicates lower. The generated token being explained is in bold red font (\textcolor{red}{\textbf{2}} and \textcolor{red}{\textbf{3}}). `Ċ' represents newline, and `Ġ' represents space.}
 \label{fig:4_vis}
 \end{figure}
 
-Despite the similarity in AUC values between the raw attention and relevancy map, visualisation of the two maps reveals that relevancy maps can provide more human-interpretable explanations. An example is the question `RefChartQA\_human\_test\_4', which asks for the value of the lowest bar. From Figure \ref{fig:4_vis}, it can be observed that the token in bright yellow (highest attention) in the raw attention map does not correspond to the lowest bar, showing the visual attention sink phenomenon as described in Section \ref{sec:attention_rollout}. Meanwhile, the token in bright yellow in the relevancy map correctly corresponds to the lowest bar containing the answer 23. On the other hand, the raw attention map shows high attention on some irrelevant text tokens (`?' and `<|im\_start|>'). While the relevancy map also shows some high relevancy on such tokens, it also highlights the crucial tokens (`lowest' and `bar'). More examples of visualisation can be found in the Appendix \ref{appendix:visualisation}.
+Despite the similarity in AUC values between the raw attention and relevancy map, visualisation of the two maps reveals that relevancy maps can provide more human-interpretable explanations. An example is the question RefChartQA\_human\_test\_4, which asks for the value of the lowest bar. From Figure \ref{fig:4_vis}, it can be observed that the token in bright yellow (highest attention) in the raw attention map does not correspond to the lowest bar, showing the visual attention sink phenomenon as described in Section \ref{sec:attention_rollout}. Meanwhile, the token in bright yellow in the relevancy map correctly corresponds to the lowest bar containing the answer 23. On the other hand, the raw attention map shows high attention on some irrelevant text tokens (`?' and `<|im\_start|>'). While the relevancy map also shows some high relevancy on such tokens, it also highlights the crucial tokens (`lowest' and `bar'). More examples of visualisation can be found in the Appendix \ref{appendix:visualisation}.
 
 \section{Quantitative Analysis of Attention / Relevancy Maps}
 \label{sec:quantitative_analysis}
@@ -274,11 +274,11 @@ The effect of different visual editing schemes on correcting the diagnosed failu
     \includegraphics[height=10cm]{figures/RefChartQA_human_test_1041_draw_refchartqa.png}
     \caption{Drawing RefChartQA bounding boxes.}
 \end{subfigure}
-\caption[Example of focus failure correction]{Example of focus failure correction: `RefChartQA\_human\_test\_1041' (complex-complex question). Only the first generated tokens are presented for readability. The model initially assigns the highest relevancy around the `Non-tech' label but shifts its focus to `Tech' after RefChartQA bounding boxes are drawn on the image.}
+\caption[Example of focus failure correction]{Example of focus failure correction: RefChartQA\_human\_test\_1041 (complex-complex question). Only the first generated tokens are presented for readability. The model initially assigns the highest relevancy around the `Non-tech' label but shifts its focus to `Tech' after RefChartQA bounding boxes are drawn on the image.}
 \label{fig:1041_correction_vis}
 \end{figure}
 
-To visualise the effect of visual editing on correcting the failure modes, two examples corrected by drawing the RefChartQA bounding boxes are shown in Figure \ref{fig:1041_correction_vis} and Figure \ref{fig:887_correction_vis}. In the first example (`RefChartQA\_human\_test\_1041'), the model initially focuses on the `Non-Tech' label, leading to the wrong answer. After drawing the RefChartQA bounding boxes, which bound the `Tech' bar, the model shifts its focus to the `Tech' bar and correctly answers the question. In the second example (`RefChartQA\_human\_test\_887'), the model has a similar focus before and after the visual editing, yet it only gives the correct calculation after bounding boxes are drawn around the relevant bars (`Argentina' and `Brazil'). While these two examples are only illustrative cases and may not be representative of the overall pattern, they still provide some insights into how visual editing can help the model to focus better and perform better reasoning, which may be useful for designing more effective visual editing schemes in the future.
+To visualise the effect of visual editing on correcting the failure modes, two examples corrected by drawing the RefChartQA bounding boxes are shown in Figure \ref{fig:1041_correction_vis} and Figure \ref{fig:887_correction_vis}. In the first example (RefChartQA\_human\_test\_1041), the model initially focuses on the `Non-Tech' label, leading to the wrong answer. After drawing the RefChartQA bounding boxes, which bound the `Tech' bar, the model shifts its focus to the `Tech' bar and correctly answers the question. In the second example (RefChartQA\_human\_test\_887), the model has a similar focus before and after the visual editing, yet it only gives the correct calculation after bounding boxes are drawn around the relevant bars (`Argentina' and `Brazil'). While these two examples are only illustrative cases and may not be representative of the overall pattern, they still provide some insights into how visual editing can help the model to focus better and perform better reasoning, which may be useful for designing more effective visual editing schemes in the future.
 
 \begin{figure}[htbp]
 \centering
@@ -294,7 +294,7 @@ To visualise the effect of visual editing on correcting the failure modes, two e
     \caption{Drawing RefChartQA bounding boxes.}
 \end{subfigure}
 \caption[Example of reasoning failure correction]{Example of reasoning failure correction: 
-`RefChartQA\_human\_test\_887' (unlabelled question). Only the first final answer tokens are presented
+RefChartQA\_human\_test\_887 (unlabelled question). Only the first final answer tokens are presented
 for readability. The relevancy maps are highly similar before and after the RefChartQA bounding boxes are drawn on the image, yet the generated answers are different.}
 \label{fig:887_correction_vis}
 \end{figure}

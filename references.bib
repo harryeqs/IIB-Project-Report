@@ -5,15 +5,24 @@
       year={2025}
 }
 
-@misc{refchartqa,
-      title={RefChartQA: Grounding Visual Answer on Chart Images through Instruction Tuning}, 
-      author={Alexander Vogel and Omar Moured and Yufan Chen and Jiaming Zhang and Rainer Stiefelhagen},
-      year={2025},
-      eprint={2503.23131},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2503.23131}, 
+@InProceedings{refchartqa,
+author="Vogel, Alexander
+and Moured, Omar
+and Chen, Yufan
+and Zhang, Jiaming
+and Stiefelhagen, Rainer",
+title="RefChartQA: Grounding Visual Answer on Chart Images Through Instruction Tuning",
+booktitle="Document Analysis and Recognition --  ICDAR 2025",
+year="2026",
+publisher="Springer Nature Switzerland",
+address="Cham",
+pages="523--537",
+abstract="Recently, Vision Language Models (VLMs) have increasingly emphasized document visual grounding to achieve better human-computer interaction, accessibility, and detailed understanding. However, its application to visualizations such as charts remains under-explored due to the inherent complexity of interleaved visual-numerical relationships in chart images. Existing chart understanding methods primarily focus on answering questions without explicitly identifying the visual elements that support their predictions. To bridge this gap, we introduce RefChartQA, a novel benchmark that integrates Chart Question Answering (ChartQA) with visual grounding, enabling models to refer elements at multiple granularities within chart images. Furthermore, we conduct a comprehensive evaluation by instruction-tuning 6 state-of-the-art VLMs across different categories. Our experiments demonstrate that incorporating spatial awareness via grounding improves response accuracy by over 15{\%}, reducing hallucinations, and improving model reliability. Additionally, we identify key factors influencing text-spatial alignment, such as architectural improvements in TinyChart, which leverages a token-merging module for enhanced feature fusion. Our dataset is open-sourced for community development and further advancements. All models and code will be publicly available at https://github.com/moured/RefChartQA.",
+isbn="978-3-032-04627-7",
+url="https://arxiv.org/abs/2503.23131"
 }
+
+
 
 @InProceedings{transformer_interpretability,
     author    = {Chefer, Hila and Gur, Shir and Wolf, Lior},
@@ -21,7 +30,8 @@
     booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
     month     = {June},
     year      = {2021},
-    pages     = {782-791}
+    pages     = {782-791},
+    url = {https://arxiv.org/abs/2012.09838}
 }
 
 @inproceedings{relevancy_map,
@@ -30,17 +40,14 @@
    booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
    month     = {October},
    year      = {2021},
-   pages     = {397-406}
+   pages     = {397-406},
+   url = {https://arxiv.org/abs/2103.15679}
 }
 
 @inproceedings{attention_flow,
     title = "Quantifying Attention Flow in Transformers",
     author = "Abnar, Samira  and
       Zuidema, Willem",
-    editor = "Jurafsky, Dan  and
-      Chai, Joyce  and
-      Schluter, Natalie  and
-      Tetreault, Joel",
     booktitle = "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
     month = jul,
     year = "2020",
@@ -52,11 +59,13 @@
     abstract = "In the Transformer model, ``self-attention'' combines information from attended embeddings into the representation of the focal embedding in the next layer. Thus, across layers of the Transformer, information originating from different tokens gets increasingly mixed. This makes attention weights unreliable as explanations probes. In this paper, we consider the problem of quantifying this flow of information through self-attention. We propose two methods for approximating the attention to input tokens given attention weights, attention rollout and attention flow, as post hoc methods when we use attention weights as the relative relevance of the input tokens. We show that these methods give complementary views on the flow of information, and compared to raw attention, both yield higher correlations with importance scores of input tokens obtained using an ablation method and input gradients."
 }
 
-@article{charxiv,
-  title={CharXiv: Charting Gaps in Realistic Chart Understanding in Multimodal LLMs},
-  author={Wang, Zirui and Xia, Mengzhou and He, Luxi and Chen, Howard and Liu, Yitao and Zhu, Richard and Liang, Kaiqu and Wu, Xindi and Liu, Haotian and Malladi, Sadhika and Chevalier, Alexis and Arora, Sanjeev and Chen, Danqi},
-  journal={arXiv preprint arXiv:2406.18521},
-  year={2024}
+@inproceedings{
+charxiv,
+title={CharXiv: Charting Gaps in Realistic Chart Understanding in Multimodal {LLM}s},
+author={Zirui Wang and Mengzhou Xia and Luxi He and Howard Chen and Yitao Liu and Richard Zhu and Kaiqu Liang and Xindi Wu and Haotian Liu and Sadhika Malladi and Alexis Chevalier and Sanjeev Arora and Danqi Chen},
+booktitle={The Thirty-eight Conference on Neural Information Processing Systems Datasets and Benchmarks Track},
+year={2024},
+url={https://openreview.net/forum?id=cy8mq7QYae}
 }
 
 @inproceedings{chartqa,
@@ -84,9 +93,6 @@
       Ramu, Pritika  and
       Gupta, Vivek  and
       Roth, Dan",
-    editor = "Al-Onaizan, Yaser  and
-      Bansal, Mohit  and
-      Chen, Yun-Nung",
     booktitle = "Findings of the Association for Computational Linguistics: EMNLP 2024",
     month = nov,
     year = "2024",
@@ -110,7 +116,6 @@
 @inproceedings{transformer,
  author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N and Kaiser, \L ukasz and Polosukhin, Illia},
  booktitle = {Advances in Neural Information Processing Systems},
- editor = {I. Guyon and U. Von Luxburg and S. Bengio and H. Wallach and R. Fergus and S. Vishwanathan and R. Garnett},
  pages = {},
  publisher = {Curran Associates, Inc.},
  title = {Attention is All you Need},
@@ -146,11 +151,13 @@ year={2024},
 url={https://openreview.net/forum?id=2dnO3LLiJ1}
 }
 
-@misc{api,
-      title={API: Attention Prompting on Image for Large Vision-Language Models}, 
-      author={Runpeng Yu and Weihao Yu and Xinchao Wang},
-      year={2024},
-      booktitle={European Conference on Computer Vision},
+@inproceedings{api,
+   title = {API: Attention Prompting on Image for Large Vision-Language Models},
+   url = {https://arxiv.org/abs/2409.17143},
+   author={Runpeng Yu and Weihao Yu and Xinchao Wang},
+   year = {2024},
+   eprint = {2409.17143},
+   booktitle = {European Conference on Computer Vision ECCV 2024},
 }
 
 @InProceedings{tam,
@@ -162,11 +169,28 @@ url={https://openreview.net/forum?id=2dnO3LLiJ1}
     pages     = {48-58}
 }
 
-@article{redundancy,
-  title={From Redundancy to Relevance: Enhancing Explainability in Multimodal Large Language Models},
-  author={Zhang, Xiaofeng and  Quan, Yihao and Shen, Chen and Yuan, Xiaosong and Yan, Shaotian and Xie, Liang and Wang, Wenxiao and Gu, Chaochen and Tang, Hao and Ye, Jieping},
-  journal={Annual Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics},
-  year={2025}
+@inproceedings{redundancy,
+    title = "From Redundancy to Relevance: Information Flow in {LVLM}s Across Reasoning Tasks",
+    author = "Zhang, Xiaofeng  and
+      Quan, Yihao  and
+      Shen, Chen  and
+      Yuan, Xiaosong  and
+      Yan, Shaotian  and
+      Xie, Liang  and
+      Wang, Wenxiao  and
+      Gu, Chaochen  and
+      Tang, Hao  and
+      Ye, Jieping",
+    booktitle = "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
+    month = apr,
+    year = "2025",
+    address = "Albuquerque, New Mexico",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2025.naacl-long.115/",
+    doi = "10.18653/v1/2025.naacl-long.115",
+    pages = "2289--2299",
+    ISBN = "979-8-89176-189-6",
+    abstract = "Large Vision Language Models (LVLMs) achieve great performance on visual-language reasoning tasks, however, the black-box nature of LVLMs hinders in-depth research on the reasoning mechanism. As all images need to be converted into image tokens to fit the input format of large language models (LLMs) along with natural language prompts, sequential visual representation is essential to the performance of LVLMs, and the information flow analysis approach can be an effective tool for determining interactions between these representations. In this paper, we propose integrating attention analysis with LLaVA-CAM, concretely, attention scores highlight relevant regions during forward propagation, while LLaVA-CAM captures gradient changes through backward propagation, revealing key image features. By exploring the information flow from the perspective of visual representation contribution, we observe that it tends to converge in shallow layers but diversify in deeper layers. To validate our analysis, we conduct comprehensive experiments with truncation strategies across various LVLMs for visual question answering and image captioning tasks, and experimental results not only verify our hypothesis but also reveal a consistent pattern of information flow convergence in the corresponding layers, and the information flow cliff layer will be different due to different contexts."
 }
 
 @inproceedings{
@@ -226,14 +250,11 @@ url={https://openreview.net/forum?id=chanJGoa7f}
       url={https://arxiv.org/abs/2510.21740}, 
 }
 
-@misc{ppocrv5,
-      title={PP-OCRv5: A Specialized 5M-Parameter Model Rivaling Billion-Parameter Vision-Language Models on OCR Tasks}, 
-      author={Cheng Cui and Yubo Zhang and Ting Sun and Xueqing Wang and Hongen Liu and Manhui Lin and Yue Zhang and Tingquan Gao and Changda Zhou and Jiaxuan Liu and Zelun Zhang and Jing Zhang and Jun Zhang and Yi Liu},
-      year={2026},
-      eprint={2603.24373},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2603.24373}, 
+@article{ppocrv5,
+  title={{PP-OCRv5}: A Specialized 5M-Parameter Model Rivaling Billion-Parameter Vision-Language Models on OCR Tasks},
+  author={Cui, Cheng and Zhang, Yubo and Sun, Ting and Wang, Xueqing and Liu, Hongen and Lin, Manhui and Zhang, Yue and Gao, Tingquan and Zhou, Changda and Liu, Jiaxuan and others},
+  journal={arXiv preprint arXiv:2603.24373},
+  year={2026}
 }
 
 @InProceedings{clip_visual_prompting,
@@ -242,7 +263,8 @@ url={https://openreview.net/forum?id=chanJGoa7f}
     booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
     month     = {October},
     year      = {2023},
-    pages     = {11987-11997}
+    pages     = {11987-11997},
+    url = {https://arxiv.org/abs/2304.06712}
 }
 
 @inproceedings{visual_cot,
@@ -253,11 +275,13 @@ year={2024},
 url={https://openreview.net/forum?id=aXeiCbMFFJ}
 }
 
-@inproceedings{deepstack,
-  title={DeepStack: Deeply Stacking Visual Tokens is Surprisingly Simple and Effective for LMMs},
-  author={Meng, Lingchen and Yang, Jianwei and Tian, Rui and Dai, Xiyang and Wu, Zuxuan and Gao, Jianfeng and Jiang, Yu-Gang},
-  booktitle={NeurIPS},
-  year={2024}
+@inproceedings{
+deepstack,
+title={DeepStack: Deeply Stacking Visual Tokens is Surprisingly Simple and Effective for {LMM}s},
+author={Lingchen Meng and Jianwei Yang and Rui Tian and Xiyang Dai and Zuxuan Wu and Jianfeng Gao and Yu-Gang Jiang},
+booktitle={The Thirty-eighth Annual Conference on Neural Information Processing Systems},
+year={2024},
+url={https://openreview.net/forum?id=fXDpDzHTDV}
 }
 
 @inproceedings{
@@ -265,16 +289,17 @@ cot,
 title={Chain of Thought Prompting Elicits Reasoning in Large Language Models},
 author={Jason Wei and Xuezhi Wang and Dale Schuurmans and Maarten Bosma and brian ichter and Fei Xia and Ed H. Chi and Quoc V Le and Denny Zhou},
 booktitle={Advances in Neural Information Processing Systems},
-editor={Alice H. Oh and Alekh Agarwal and Danielle Belgrave and Kyunghyun Cho},
 year={2022},
 url={https://openreview.net/forum?id=_VjQlMeSB_J}
 }
 
-@inproceedings{llava,
-  author      = {Liu, Haotian and Li, Chunyuan and Wu, Qingyang and Lee, Yong Jae},
-  title       = {Visual Instruction Tuning},
-  booktitle   = {NeurIPS},
-  year        = {2023}
+@inproceedings{
+llava,
+title={Visual Instruction Tuning},
+author={Haotian Liu and Chunyuan Li and Qingyang Wu and Yong Jae Lee},
+booktitle={Thirty-seventh Conference on Neural Information Processing Systems},
+year={2023},
+url={https://openreview.net/forum?id=w0H2xGHlkw}
 }
 
 @inproceedings{clip,
@@ -283,7 +308,8 @@ url={https://openreview.net/forum?id=_VjQlMeSB_J}
   booktitle={International conference on machine learning},
   pages={8748--8763},
   year={2021},
-  organization={PmLR}
+  organization={PmLR},
+  url={https://arxiv.org/abs/2103.00020}
 }
 
 @inproceedings{blip,
@@ -292,7 +318,8 @@ url={https://openreview.net/forum?id=_VjQlMeSB_J}
   booktitle={International conference on machine learning},
   pages={19730--19742},
   year={2023},
-  organization={PMLR}
+  organization={PMLR},
+  url = {https://arxiv.org/abs/2301.12597}
 }
 
 @article{flamingo,
@@ -301,7 +328,8 @@ url={https://openreview.net/forum?id=_VjQlMeSB_J}
   journal={Advances in neural information processing systems},
   volume={35},
   pages={23716--23736},
-  year={2022}
+  year={2022},
+  url = {https://arxiv.org/abs/2204.14198}
 }
 
 @article{set-of-mark,
@@ -319,14 +347,15 @@ url={https://openreview.net/forum?id=_VjQlMeSB_J}
   number={2},
   pages={336--359},
   year={2020},
-  publisher={Springer}
+  publisher={Springer},
+  url={https://arxiv.org/abs/1610.02391}
 }
 
 @article{charthal,
       title={{ChartHal}: A Fine-grained Framework Evaluating Hallucination of Large Vision Language Models in Chart Understanding}, 
       author={Wang, Xingqi and Cui, Yiming and Yao, Xin and Wang, Shijin and Hu, Guoping and Qin, Xiaoyu},
       year={2025},
-      eprint={2509.17481},
+      journal={arXiv preprint arXiv:2509.17481},
       archivePrefix={arXiv},
       primaryClass={cs.CL}
 }
@@ -337,10 +366,6 @@ url={https://openreview.net/forum?id=_VjQlMeSB_J}
       Khandelwal, Urvashi  and
       Levy, Omer  and
       Manning, Christopher D.",
-    editor = "Linzen, Tal  and
-      Chrupa{\l}a, Grzegorz  and
-      Belinkov, Yonatan  and
-      Hupkes, Dieuwke",
     booktitle = "Proceedings of the 2019 ACL Workshop BlackboxNLP: Analyzing and Interpreting Neural Networks for NLP",
     month = aug,
     year = "2019",
@@ -373,9 +398,6 @@ url={https://openreview.net/forum?id=5Ca9sSzuDp}
     title = "Is Attention Interpretable?",
     author = "Serrano, Sofia  and
       Smith, Noah A.",
-    editor = "Korhonen, Anna  and
-      Traum, David  and
-      M{\`a}rquez, Llu{\'i}s",
     booktitle = "Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics",
     month = jul,
     year = "2019",
@@ -392,7 +414,8 @@ url={https://openreview.net/forum?id=5Ca9sSzuDp}
   author={Kaduri, Omri and Bagon, Shai and Dekel, Tali},
   booktitle={Proceedings of the Computer Vision and Pattern Recognition Conference},
   pages={14549--14558},
-  year={2025}
+  year={2025},
+  url = {https://arxiv.org/abs/2411.17491}
 }
 
 @article{shannon,
@@ -423,10 +446,6 @@ url={https://openreview.net/forum?id=5Ca9sSzuDp}
       Ge, Yuyao  and
       Li, Zhecheng  and
       Cheng, Xueqi",
-    editor = "Christodoulopoulos, Christos  and
-      Chakraborty, Tanmoy  and
-      Rose, Carolyn  and
-      Peng, Violet",
     booktitle = "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing",
     month = nov,
     year = "2025",
